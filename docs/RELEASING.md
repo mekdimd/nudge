@@ -50,7 +50,7 @@ python -m venv .venv
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 python -m pip install -c constraints.txt nudge-0.1.0-py3-none-any.whl
 nudge --help
-nudge --offline live_caption
+nudge --demo chrome-live-caption
 ```
 
 Replace the example wheel filename with the one you downloaded. Run Nudge from
