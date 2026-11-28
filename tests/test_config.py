@@ -48,3 +48,28 @@ def test_detailed_logs_defaults_off_and_opts_in_via_env(tmp_path, monkeypatch):
 
     monkeypatch.setenv('NUDGE_DETAILED_LOGS', '1')
     assert config.load_config().detailed_logs is True
+
+
+def test_default_wake_word_resolves_to_bundled_hey_nudge(tmp_path, monkeypatch):
+    package_dir = tmp_path / 'site-packages' / 'nudge'
+    packaged_model = package_dir / 'models' / 'hey_nudge.onnx'
+    packaged_model.parent.mkdir(parents=True)
+    packaged_model.write_bytes(b'onnx')
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(config, 'PACKAGE', package_dir)
+    monkeypatch.setattr(config, 'ROOT', tmp_path / 'site-packages')
+    monkeypatch.delenv('WAKE_WORD', raising=False)
+    assert config.load_config().wake_word == str(packaged_model)
+
+    monkeypatch.setenv('WAKE_WORD', 'models/hey_nudge.onnx')
+    assert config.load_config().wake_word == str(packaged_model)
+
+
+def test_named_and_empty_wake_words_stay_unchanged(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(config, 'ROOT', tmp_path / 'site-packages')
+    monkeypatch.setenv('WAKE_WORD', 'hey_jarvis')
+    assert config.load_config().wake_word == 'hey_jarvis'
+
+    monkeypatch.setenv('WAKE_WORD', '')
+    assert config.load_config().wake_word == ''

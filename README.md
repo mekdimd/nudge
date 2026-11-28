@@ -58,11 +58,11 @@ uv run nudge --demo gmail-email
 
 ### Offline Demo
 
-If you want to see a demo of nudge running without any setup, use the `--demo` flag.
+If you want to see Nudge run without any setup, use the `--demo` flag.
 
-The demo is offline and doesn't require any API keys. These demos are hard-coded and have pre-defined steps to showcase different use cases.
+The demos are offline and do not require API keys, accounts, or desktop permissions. They replay scripted steps and fixed cursor positions to show the bar, draft review, and confirmation flow without controlling real apps.
 
-Note, you will need to open Google Chrome before running `--demo` for the demos to work properly.
+Tip: the demos run without a browser, but having Google Chrome open in the background gives visual context for where the cursor points.
 
 | Command | What to do in Nudge | Result |
 | --- | --- | --- |
@@ -122,7 +122,6 @@ Try goals that name the task and its destination. Here are a few examples:
 
 <details>
 <summary>CLI Commands, voice and vision</summary>
-<!-- <summary>Command line, voice and vision</summary> -->
 
 Check the installed version or diagnose setup problems offline:
 
@@ -132,8 +131,6 @@ uv run nudge --doctor
 ~~~
 
 Doctor reports key presence, permissions and optional vision dependencies with suggested fixes. It never prints key values or starts the UI. See [setup checks](docs/SETUP.md#check-your-setup) for exit codes and limits.
-
-<!-- The CLI launches the bar. Enter your goal there, or speak it when voice is configured. -->
 
 Nudge has a few command line options to control its behavior.
 
@@ -162,7 +159,7 @@ By default, logs omit full goals, strip URL paths and queries, and redact API ke
 
 Only one Nudge can run per user, including during startup. A second launch reports the existing instance. Background launches wait for initialization and report startup failures. The stop command waits up to five seconds for the owner to exit and reports a failure if it cannot stop. Crashes release ownership automatically.
 
-For voice input and spoken approval prompts, set `ELEVENLABS_API_KEY` in .env. To use "Hey Nudge" as the wake word, set `WAKE_WORD=models/hey_nudge.onnx`; the default is "Hey Jarvis." The orb starts or stops listening. The mic button mutes the microphone, and its menu selects the microphone and controls spoken replies.
+For voice input and spoken approval prompts, set `ELEVENLABS_API_KEY` in .env. "Hey Nudge" is bundled as the default wake word (`WAKE_WORD=hey_nudge`); you can switch to another openWakeWord model such as `hey_jarvis` or a custom `.onnx` file. The orb starts or stops listening. The mic button mutes the microphone, and its menu selects the microphone and controls spoken replies.
 
 To enable the local vision fallback:
 

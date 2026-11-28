@@ -16,8 +16,8 @@ uv run pytest -q
 The automated tests use headless Qt and fake adapters. They do not require keys or control real apps. Rehearse both offline flows before changing the interface:
 
 ~~~bash
-uv run nudge --offline live_caption
-uv run nudge --offline gmail
+uv run nudge --demo chrome-live-caption
+uv run nudge --demo gmail-email
 ~~~
 
 ## Report a bug

@@ -242,3 +242,53 @@ def test_mic_button_toggles_mute_and_lists_toggles(settings):
     assert {"Mute mic", "Mute Nudge's voice", "Sound effects"} <= set(texts)
     next(a for a in button.menu_.actions() if a.text() == "Sound effects").trigger()
     assert settings.sounds_muted
+
+
+def test_wake_word_fetches_feature_models_for_local_onnx_only_when_missing(qapp, tmp_path, monkeypatch):
+    import sys
+    from types import ModuleType
+
+    from nudge.ui.wake import WakeWord
+
+    fake_pkg = tmp_path / "openwakeword"
+    fake_pkg.mkdir()
+    fake_init = fake_pkg / "__init__.py"
+    fake_init.write_text("")
+    local_model = tmp_path / "hey_nudge.onnx"
+    local_model.write_bytes(b"onnx")
+
+    downloads = []
+    loaded = []
+
+    pkg_mod = ModuleType("openwakeword")
+    pkg_mod.__file__ = str(fake_init)
+    model_mod = ModuleType("openwakeword.model")
+    utils_mod = ModuleType("openwakeword.utils")
+
+    class FakeModel:
+        def __init__(self, wakeword_models, inference_framework):
+            loaded.append((wakeword_models, inference_framework))
+
+    def fake_download(names):
+        downloads.append(list(names))
+        models_dir = fake_pkg / "resources" / "models"
+        models_dir.mkdir(parents=True, exist_ok=True)
+        (models_dir / "melspectrogram.onnx").write_bytes(b"mel")
+        (models_dir / "embedding_model.onnx").write_bytes(b"emb")
+
+    model_mod.Model = FakeModel
+    utils_mod.download_models = fake_download
+    monkeypatch.setitem(sys.modules, "openwakeword", pkg_mod)
+    monkeypatch.setitem(sys.modules, "openwakeword.model", model_mod)
+    monkeypatch.setitem(sys.modules, "openwakeword.utils", utils_mod)
+
+    with pytest.raises(FileNotFoundError):
+        WakeWord(str(tmp_path / "missing.onnx"))
+    assert downloads == []
+
+    WakeWord(str(local_model))
+    assert downloads == [["_feature_models_only"]]
+    assert loaded == [([str(local_model)], "onnx")]
+
+    WakeWord(str(local_model))
+    assert downloads == [["_feature_models_only"]]

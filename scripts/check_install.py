@@ -16,7 +16,7 @@ def main() -> None:
         os.environ['QT_QPA_PLATFORM'] = 'offscreen'
         os.environ.pop('TYPESAFE_API_KEY', None)
         os.environ.pop('WAKE_WORD', None)
-        Path('.env').write_text('TYPESAFE_API_KEY=package-check\nWAKE_WORD=models/custom.onnx\n')
+        Path('.env').write_text('TYPESAFE_API_KEY=package-check\n')
 
         from nudge.config import load_config
         from nudge.platform.fake import FakeAdapter
@@ -32,7 +32,11 @@ def main() -> None:
             ElementTree.parse(ASSETS / f'{name}.svg')
         config = load_config()
         assert config.typesafe_api_key == 'package-check', 'Installed configuration did not load .env'
-        assert config.wake_word == str(Path.cwd() / 'models' / 'custom.onnx')
+        assert Path(config.wake_word).name == 'hey_nudge.onnx' and Path(config.wake_word).is_file(), (
+            'Default wake word did not resolve to the bundled hey_nudge.onnx model'
+        )
+        Path('.env').write_text('TYPESAFE_API_KEY=package-check\nWAKE_WORD=models/custom.onnx\n')
+        assert load_config().wake_word == str(Path.cwd() / 'models' / 'custom.onnx')
         subprocess.run([sys.executable, '-m', 'nudge', '--help'], check=True)
     print('Installed package passed the offline checks.')
 

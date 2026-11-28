@@ -50,9 +50,13 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["nudge"]
 
+[tool.hatch.build.targets.wheel.force-include]
+"models/hey_nudge.onnx" = "nudge/models/hey_nudge.onnx"
+
 [tool.hatch.build.targets.sdist]
 include = [
     "/nudge",
+    "/models/hey_nudge.onnx",
     "/tests",
     "/scripts",
     "/pyproject.toml",
@@ -63,6 +67,9 @@ include = [
     "/LICENSE",
     "/THIRD_PARTY_NOTICES.md",
     "/docs/RELEASING.md",
+]
+exclude = [
+    "/scripts/commit.sh",
 ]
 
 [tool.pytest.ini_options]
