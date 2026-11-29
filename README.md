@@ -60,9 +60,9 @@ uv run nudge --demo gmail-email
 
 If you want to see Nudge run without any setup, use the `--demo` flag.
 
-The demos are offline and do not require API keys, accounts, or desktop permissions. They replay scripted steps and fixed cursor positions to show the bar, draft review, and confirmation flow without controlling real apps.
+The demos run offline without API keys or desktop permissions. They replay scripted steps and fixed cursor positions so you can see the bar and confirmation prompts without controlling real apps.
 
-Tip: the demos run without a browser, but having Google Chrome open in the background gives visual context for where the cursor points.
+You do not need a browser open to run them, though keeping Google Chrome open behind Nudge gives visual context for where the cursor points.
 
 | Command | What to do in Nudge | Result |
 | --- | --- | --- |

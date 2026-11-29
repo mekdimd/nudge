@@ -61,8 +61,31 @@ def test_default_wake_word_resolves_to_bundled_hey_nudge(tmp_path, monkeypatch):
     monkeypatch.delenv('WAKE_WORD', raising=False)
     assert config.load_config().wake_word == str(packaged_model)
 
+    for value in ('HEY_NUDGE', 'models/hey_nudge.onnx', r'models\hey_nudge.onnx', './models/hey_nudge.onnx'):
+        monkeypatch.setenv('WAKE_WORD', value)
+        assert config.load_config().wake_word == str(packaged_model)
+
+
+def test_source_checkout_and_local_override_wake_word(tmp_path, monkeypatch):
+    project = tmp_path / 'project'
+    source_model = project / 'models' / 'hey_nudge.onnx'
+    source_model.parent.mkdir(parents=True)
+    source_model.write_bytes(b'source')
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(config, 'PACKAGE', project / 'nudge')
+    monkeypatch.setattr(config, 'ROOT', project)
+    monkeypatch.delenv('WAKE_WORD', raising=False)
+    assert config.load_config().wake_word == str(source_model)
+
+    local_model = tmp_path / 'models' / 'hey_nudge.onnx'
+    local_model.parent.mkdir(parents=True)
+    local_model.write_bytes(b'override')
     monkeypatch.setenv('WAKE_WORD', 'models/hey_nudge.onnx')
-    assert config.load_config().wake_word == str(packaged_model)
+    assert config.load_config().wake_word == str(local_model)
+
+    absolute_model = tmp_path / 'custom.onnx'
+    monkeypatch.setenv('WAKE_WORD', str(absolute_model))
+    assert config.load_config().wake_word == str(absolute_model)
 
 
 def test_named_and_empty_wake_words_stay_unchanged(tmp_path, monkeypatch):
