@@ -20,7 +20,7 @@ Copy-Item .env.example .env
 | GEMINI_API_KEY | Drafts text and web addresses for review. Required for drafting. |
 | ELEVENLABS_API_KEY | Optional voice input and spoken prompts. |
 | ELEVENLABS_VOICE_ID | Optional voice for spoken prompts. |
-| WAKE_WORD | Bundled wake model name or ONNX path. Defaults to hey_nudge. |
+| WAKE_WORD | Wake model name or ONNX path. Defaults to the bundled hey_nudge. |
 | WAKE_THRESHOLD | Wake detection threshold. Defaults to 0.5. |
 | NUDGE_DETAILED_LOGS | Optional. Set to 1 to include full goals and URLs in logs for debugging. Defaults to 0. |
 

@@ -246,6 +246,7 @@ def test_mic_button_toggles_mute_and_lists_toggles(settings):
 
 def test_wake_word_fetches_feature_models_for_local_onnx_only_when_missing(qapp, tmp_path, monkeypatch):
     import sys
+    from pathlib import Path
     from types import ModuleType
 
     from nudge.ui.wake import WakeWord
@@ -257,11 +258,16 @@ def test_wake_word_fetches_feature_models_for_local_onnx_only_when_missing(qapp,
     local_model = tmp_path / "hey_nudge.onnx"
     local_model.write_bytes(b"onnx")
 
-    downloads = []
+    named_downloads = []
+    file_downloads = []
     loaded = []
 
     pkg_mod = ModuleType("openwakeword")
     pkg_mod.__file__ = str(fake_init)
+    pkg_mod.FEATURE_MODELS = {
+        "melspectrogram": {"download_url": "https://example.test/melspectrogram.tflite"},
+        "embedding": {"download_url": "https://example.test/embedding_model.tflite"},
+    }
     model_mod = ModuleType("openwakeword.model")
     utils_mod = ModuleType("openwakeword.utils")
 
@@ -269,26 +275,36 @@ def test_wake_word_fetches_feature_models_for_local_onnx_only_when_missing(qapp,
         def __init__(self, wakeword_models, inference_framework):
             loaded.append((wakeword_models, inference_framework))
 
-    def fake_download(names):
-        downloads.append(list(names))
-        models_dir = fake_pkg / "resources" / "models"
-        models_dir.mkdir(parents=True, exist_ok=True)
-        (models_dir / "melspectrogram.onnx").write_bytes(b"mel")
-        (models_dir / "embedding_model.onnx").write_bytes(b"emb")
+    def fake_download_models(names):
+        named_downloads.append(list(names))
+
+    def fake_download_file(url, target_dir):
+        file_downloads.append(url)
+        (Path(target_dir) / url.rsplit("/", 1)[-1]).write_bytes(b"feature")
 
     model_mod.Model = FakeModel
-    utils_mod.download_models = fake_download
+    utils_mod.download_models = fake_download_models
+    utils_mod.download_file = fake_download_file
     monkeypatch.setitem(sys.modules, "openwakeword", pkg_mod)
     monkeypatch.setitem(sys.modules, "openwakeword.model", model_mod)
     monkeypatch.setitem(sys.modules, "openwakeword.utils", utils_mod)
 
     with pytest.raises(FileNotFoundError):
         WakeWord(str(tmp_path / "missing.onnx"))
-    assert downloads == []
+    assert named_downloads == [] and file_downloads == []
 
     WakeWord(str(local_model))
-    assert downloads == [["_feature_models_only"]]
+    assert file_downloads == [
+        "https://example.test/melspectrogram.onnx",
+        "https://example.test/embedding_model.onnx",
+    ]
     assert loaded == [([str(local_model)], "onnx")]
 
     WakeWord(str(local_model))
-    assert downloads == [["_feature_models_only"]]
+    assert len(file_downloads) == 2
+    assert len(loaded) == 2
+
+    WakeWord("hey_jarvis")
+    WakeWord("hey_jarvis_v0.1")
+    assert named_downloads == [["hey_jarvis"], ["hey_jarvis_v0.1"]]
+    assert len(loaded) == 4

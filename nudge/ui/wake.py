@@ -11,6 +11,19 @@ from .pcm import open_mic
 FRAME = 1280  # 80 ms at 16 kHz, what openWakeWord expects
 
 
+def _ensure_feature_models() -> None:
+    import openwakeword
+    from openwakeword.utils import download_file
+
+    models_dir = Path(openwakeword.__file__).resolve().parent / "resources" / "models"
+    for info in openwakeword.FEATURE_MODELS.values():
+        onnx_url = info["download_url"].replace(".tflite", ".onnx")
+        target = models_dir / onnx_url.rsplit("/", 1)[-1]
+        if not target.is_file():
+            models_dir.mkdir(parents=True, exist_ok=True)
+            download_file(onnx_url, str(models_dir))
+
+
 class WakeWord(QObject):
     """Local wake-word detection with openWakeWord. Audio is analysed on this machine and never sent anywhere."""
 
@@ -20,19 +33,16 @@ class WakeWord(QObject):
     def __init__(self, model: str, threshold: float = 0.5, settings=None):
         super().__init__()
         self.settings = settings
-        import openwakeword
         from openwakeword.model import Model
         from openwakeword.utils import download_models
 
-        if not Path(model).suffix:  # a named model like "hey_jarvis"; fetch it on first run
+        is_local = Path(model).suffix.lower() in {".onnx", ".tflite"} or "/" in model or "\\" in model
+        if not is_local:  # a named openWakeWord model like "hey_jarvis" or "hey_jarvis_v0.1"
             download_models([model])
         else:
             if not Path(model).is_file():
                 raise FileNotFoundError(f"Wake word model not found: {model}")
-            models_dir = Path(openwakeword.__file__).resolve().parent / "resources" / "models"
-            if not (models_dir / "melspectrogram.onnx").is_file() or not (models_dir / "embedding_model.onnx").is_file():
-                # Local .onnx wake models still need openWakeWord's shared feature models.
-                download_models(["_feature_models_only"])
+            _ensure_feature_models()
         self._model = Model(wakeword_models=[model], inference_framework="onnx")
         self.threshold = threshold
         self._pending = b""

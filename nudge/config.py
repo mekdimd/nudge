@@ -38,13 +38,14 @@ def _wake_word(value: str, base: Path = ROOT) -> str:
     """Resolve bundled wake models and relative ONNX paths."""
     if not value:
         return ""
-    if value == DEFAULT_WAKE_WORD:
-        bundled = bundled_wake_model(value)
+    if value.lower() == DEFAULT_WAKE_WORD:
+        bundled = bundled_wake_model(DEFAULT_WAKE_WORD)
         if bundled is not None:
             return str(bundled)
     if value.lower().endswith(".onnx") and not Path(value).is_absolute():
         resolved = base / value
-        if resolved.is_file() or value != f"models/{DEFAULT_WAKE_WORD}.onnx":
+        normalized = tuple(part.lower() for part in Path(value.replace("\\", "/")).parts)
+        if resolved.is_file() or normalized != ("models", f"{DEFAULT_WAKE_WORD}.onnx"):
             return str(resolved)
         bundled = bundled_wake_model(DEFAULT_WAKE_WORD)
         if bundled is not None:
