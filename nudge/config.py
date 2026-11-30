@@ -8,7 +8,9 @@ from dotenv import load_dotenv
 
 from .logs import env_flag
 
-ROOT = Path(__file__).resolve().parents[1]
+PACKAGE = Path(__file__).resolve().parent
+ROOT = PACKAGE.parent
+DEFAULT_WAKE_WORD = "hey_nudge"
 
 
 @dataclass
@@ -22,10 +24,33 @@ class Config:
     detailed_logs: bool = False
 
 
+def bundled_wake_model(name: str = DEFAULT_WAKE_WORD) -> Path | None:
+    """Locate a wake model shipped with Nudge, preferring the installed package copy."""
+    filename = name if name.lower().endswith(".onnx") else f"{name}.onnx"
+    for directory in (PACKAGE / "models", ROOT / "models"):
+        candidate = directory / filename
+        if candidate.is_file():
+            return candidate
+    return None
+
+
 def _wake_word(value: str, base: Path = ROOT) -> str:
-    """Resolve model paths relative to the configuration folder."""
+    """Resolve bundled wake models and relative ONNX paths."""
+    if not value:
+        return ""
+    if value.lower() == DEFAULT_WAKE_WORD:
+        bundled = bundled_wake_model(DEFAULT_WAKE_WORD)
+        if bundled is not None:
+            return str(bundled)
     if value.lower().endswith(".onnx") and not Path(value).is_absolute():
-        return str(base / value)
+        resolved = base / value
+        normalized = tuple(part.lower() for part in Path(value.replace("\\", "/")).parts)
+        if resolved.is_file() or normalized != ("models", f"{DEFAULT_WAKE_WORD}.onnx"):
+            return str(resolved)
+        bundled = bundled_wake_model(DEFAULT_WAKE_WORD)
+        if bundled is not None:
+            return str(bundled)
+        return str(resolved)
     return value
 
 
@@ -44,7 +69,7 @@ def load_config() -> Config:
         gemini_api_key=os.environ.get("GEMINI_API_KEY", "").strip(),
         elevenlabs_api_key=os.environ.get("ELEVENLABS_API_KEY", "").strip(),
         elevenlabs_voice_id=os.environ.get("ELEVENLABS_VOICE_ID", "JBFqnCBsd6RMkjVDRZzb").strip(),
-        wake_word=_wake_word(os.environ.get("WAKE_WORD", "hey_jarvis").strip(), env_file.parent),
+        wake_word=_wake_word(os.environ.get("WAKE_WORD", DEFAULT_WAKE_WORD).strip(), env_file.parent),
         wake_threshold=float(os.environ.get("WAKE_THRESHOLD", "0.5")),
         detailed_logs=env_flag("NUDGE_DETAILED_LOGS"),
     )
