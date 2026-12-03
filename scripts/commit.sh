@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Commit what's staged without the trailer Cursor's shell adds to `git commit`.
+# Commit staged changes via git plumbing without extra trailers.
 set -euo pipefail
 msg_file=$(mktemp)
 printf '%s\n' "$@" > "$msg_file"

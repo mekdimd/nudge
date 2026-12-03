@@ -18,7 +18,7 @@
 - Risky-action confirmation has no Enter shortcut (as today); it must be clicked or answered by voice.
 - Exactly one Stop button (in the input row). Question cards never contain Stop.
 - Qt widgets are tested headless: `QT_QPA_PLATFORM=offscreen`. macOS window calls only run when `QGuiApplication.platformName() == "cocoa"`.
-- Commits follow Conventional Commits. Do not add a `Co-authored-by: Cursor` trailer: build commits with `git write-tree` / `git commit-tree` and `git reset --soft`, then check `git log -1 --format=%B`. The helper in Task 1 Step 7 does this.
+- Commits follow Conventional Commits without extra co-author trailers: build commits with `git write-tree` / `git commit-tree` and `git reset --soft`, then check `git log -1 --format=%B`. The helper in Task 1 Step 7 does this.
 - Code style: match the repo (`from __future__ import annotations`, type hints, short docstrings, few comments).
 
 ## File Structure
@@ -59,7 +59,7 @@ Freeze today's bar behaviour before changing it.
 - Create: `scripts/commit.sh`
 
 **Interfaces:**
-- Produces: pytest fixture `qapp` (session-scoped `QApplication`); helper `panel_buttons(bar, kind=None) -> list[QPushButton]` in `tests/test_bar.py`; `scripts/commit.sh "<message>"` (commits staged changes without the Cursor trailer).
+- Produces: pytest fixture `qapp` (session-scoped `QApplication`); helper `panel_buttons(bar, kind=None) -> list[QPushButton]` in `tests/test_bar.py`; `scripts/commit.sh "<message>"` (commits staged changes without extra trailers).
 
 - [ ] **Step 1: Add the `qapp` fixture**
 
@@ -293,7 +293,7 @@ Create `scripts/commit.sh`:
 
 ```bash
 #!/usr/bin/env bash
-# Commit what's staged without the trailer Cursor's shell adds to `git commit`.
+# Commit staged changes via git plumbing without extra trailers.
 set -euo pipefail
 msg_file=$(mktemp)
 printf '%s\n' "$@" > "$msg_file"
@@ -309,7 +309,7 @@ Run:
 ```bash
 chmod +x scripts/commit.sh
 git add tests/conftest.py tests/test_bar.py nudge/ui/bar.py nudge/ui/overlay.py scripts/commit.sh
-scripts/commit.sh "test(ui): pin current bar behaviour with headless tests" "" "- qapp fixture on Qt's offscreen platform" "- skip AppKit window calls when Qt isn't on cocoa" "- scripts/commit.sh commits without the Cursor trailer"
+scripts/commit.sh "test(ui): pin current bar behaviour with headless tests" "" "- qapp fixture on Qt's offscreen platform" "- skip AppKit window calls when Qt isn't on cocoa" "- add scripts/commit.sh commit helper"
 ```
 
 Expected: the printed message has no `Co-authored-by` line.
