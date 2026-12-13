@@ -14,3 +14,6 @@ docs/launch/.transcode-cache/
 docs/launch/.waveform-cache/
 docs/launch/renders/
 docs/launch/.media/
+
+# Rebuilt by npm run music before dev, check and render.
+docs/launch/assets/music/film-bed.wav

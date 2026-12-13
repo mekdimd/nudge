@@ -17,7 +17,7 @@ npm run check
 npm run render
 ~~~
 
-The preview opens the HyperFrames timeline editor. Edit there or open the project in the HyperFrames desktop app. index.html and compositions/ define the film. `npm run music` rebuilds the 128 bpm bed from whole bars of the source track. `npm run audio` writes the music, prompts and sound cues into index.html. Rerun both after changing scene timing. Rendering writes ../assets/nudge-launch.mp4, then normalizes the audio and adds the music credit.
+The preview opens the HyperFrames timeline editor. Edit there or open the project in the HyperFrames desktop app. index.html and compositions/ define the film. `npm run music` rebuilds the 128 bpm bed, assets/music/film-bed.wav, from whole bars of the source track. The bed is not committed, and dev, check and render rebuild it first. `npm run audio` writes the music, prompts and sound cues into index.html. Rerun both after changing scene timing. Rendering writes ../assets/nudge-launch.mp4, then normalizes the audio and adds the music credit.
 
 For visual review:
 
@@ -52,12 +52,12 @@ The recordings include browser video at 25 fps, timestamped Qt frames encoded at
 
 The wake script loads the Hey Nudge model and replays voice callbacks into the actual listening UI. It uses no microphone or transcription service.
 
-The December 12, 2026 bank and mail recordings were made at device scale 2, which Playwright wrote as mixed frames. `uv run --with numpy python scripts/normalize_recording.py assets/browser/bank.webm assets/browser/bank-1x.mp4` rebuilds clean 1280 × 800 frames. Do the same for mail.webm and mail-1x.mp4.
+The December 12, 2026 bank and mail recordings were made at device scale 2, which Playwright wrote as mixed frames. From docs/launch, `uv run --with numpy python scripts/normalize_recording.py assets/browser/bank.webm /tmp/bank-1x.mp4` rebuilds clean 1280 × 800 frames. Do the same for mail.webm. The normalized files are build inputs and are not committed.
 
-Capture and network timing vary. After recapturing, cut each bank and mail segment from the normalized file and check its offsets in the compositions:
+Capture and network timing vary. After recapturing, cut each page segment from the normalized file, and each panel segment from the case's -nudge.mp4, then check the offsets in the compositions. From docs/launch, for example:
 
 ~~~bash
-ffmpeg -ss 18.9 -t 3.75 -i assets/browser/mail-1x.mp4 -vf fps=60 -c:v libx264 -preset slow -crf 14 -pix_fmt yuv420p -an assets/browser/v2-mail-n3.mp4
+ffmpeg -ss 18.9 -t 3.75 -i assets/browser/mail-nudge.mp4 -vf fps=60 -c:v libx264 -preset slow -crf 14 -pix_fmt yuv420p -an assets/browser/v2-mail-n3.mp4
 ~~~
 
 The start and length come from the segment's place in the recording. The YouTube scene plays four clips from youtube-action.mp4, and the approval prompts are prerecorded.

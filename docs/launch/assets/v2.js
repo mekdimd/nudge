@@ -1,6 +1,4 @@
 // Film helpers. Every call adds tweens to a paused, seekable GSAP timeline.
-const BEAT = 60 / 128;
-const BAR = BEAT * 4;
 
 // Camera: centre plane point (px, py) on the frame at scale s.
 function camState(sel, px, py, s, clamp) {
@@ -15,9 +13,6 @@ function camState(sel, px, py, s, clamp) {
   }
   return { x, y, scale: s };
 }
-function camSet(tl, sel, px, py, s, at, clamp = true) {
-  tl.set(sel, camState(sel, px, py, s, clamp), at);
-}
 function cam(tl, sel, px, py, s, at, dur = 0.5, ease = "power3.inOut", clamp = true) {
   tl.to(sel, { ...camState(sel, px, py, s, clamp), duration: dur, ease }, at);
 }
@@ -28,59 +23,6 @@ function jolt(tl, sel, at, amp = 10) {
   k.forEach((v, i) => {
     tl.to(sel, { x: v * amp, y: -v * amp * 0.5, duration: 0.03, ease: "none" }, at + i * 0.03);
   });
-}
-
-// Words blur in one after another, no translate.
-function wordsIn(tl, sel, at, gap = 0.067, dur = 0.16, blur = 8) {
-  tl.fromTo(
-    sel,
-    { opacity: 0, filter: `blur(${blur}px)` },
-    { opacity: 1, filter: "blur(0px)", duration: dur, ease: "power2.out", stagger: gap },
-    at,
-  );
-}
-function wordsOut(tl, sel, at, gap = 0.03, dur = 0.14) {
-  tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: dur, ease: "power2.in", stagger: gap }, at);
-}
-// Words go from grey to their colour in place.
-function wordsInk(tl, sel, at, from = "#ffffff38", to = "#ffffff", gap = 0.08) {
-  tl.fromTo(sel, { color: from }, { color: to, duration: 0.12, ease: "none", stagger: gap }, at);
-}
-
-function capIn(tl, sel, at) {
-  tl.fromTo(sel, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out" }, at);
-}
-function capOut(tl, sel, at) {
-  tl.to(sel, { opacity: 0, filter: "blur(6px)", duration: 0.12, ease: "power2.in" }, at);
-}
-function tagIn(tl, sel, at) {
-  tl.fromTo(sel, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "expo.out" }, at);
-}
-function tagOut(tl, sel, at) {
-  tl.to(sel, { opacity: 0, scale: 0.9, duration: 0.12, ease: "power2.in" }, at);
-}
-
-// Whips: one smooth exit, arrival lands blurred and sharpens.
-function whipOut(tl, sel, at, dx = 0, dy = -1, dur = 0.22) {
-  tl.to(sel, { x: `+=${dx * 1400}`, y: `+=${dy * 900}`, filter: "blur(18px)", opacity: 0, duration: dur, ease: "power3.in" }, at);
-}
-function whipIn(tl, sel, at, dx = 0, dy = 1, dur = 0.32) {
-  tl.fromTo(
-    sel,
-    { yPercent: dy * 60, xPercent: dx * 60, filter: "blur(18px)", opacity: 0 },
-    { yPercent: 0, xPercent: 0, filter: "blur(0px)", opacity: 1, duration: dur, ease: "expo.out" },
-    at,
-  );
-}
-
-// Iris from a point onto the world underneath.
-function iris(tl, sel, cx, cy, at, dur = 0.3, ease = "power3.in") {
-  tl.fromTo(
-    sel,
-    { clipPath: `circle(0px at ${cx}px ${cy}px)` },
-    { clipPath: `circle(2300px at ${cx}px ${cy}px)`, duration: dur, ease },
-    at,
-  );
 }
 
 // Pointer flight on a gentle arc with a fading trail.
@@ -118,16 +60,6 @@ function press(tl, sel, ring, point, at, miss = false, base = 1) {
 // Glide without a trail (a person's hand).
 function glide(tl, sel, to, at, dur, ease = "power2.inOut") {
   tl.to(sel, { x: to[0], y: to[1], duration: dur, ease }, at);
-}
-
-// Shot wrappers stay untimed (their videos are the clips); show each over its window.
-function shots(tl, scene) {
-  document.querySelectorAll('[data-composition-id="' + scene + '"] [data-shot]').forEach((el) => {
-    const [start, dur] = el.dataset.shot.split(",").map(Number);
-    tl.set(el, { opacity: start <= 0 ? 1 : 0 }, 0);
-    if (start > 0) tl.set(el, { opacity: 1 }, start);
-    tl.set(el, { opacity: 0 }, start + dur);
-  });
 }
 
 // Plain-text words split into letters so headlines can ripple in letter by letter.

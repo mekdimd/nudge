@@ -51,6 +51,6 @@ The mix was measured, not heard. Listen before sharing.
 
 A cleanup pass after the review:
 
-- The README banner, GIF and terminal screenshot now show the redesigned bank. The banner's pointer targets the new Statements tab, and the terminal screenshot uses the README capture's log, so its numbers match the interface diagram.
+- The README banner and GIF now show the redesigned bank, and the banner's pointer targets the new Statements tab. The terminal screenshot renders the November README capture's log, the same run as the interface diagram, so their numbers match.
 - build_preview.py reads scene starts from index.html, so the scene crossfades no longer stop it.
 - Every README graphic uses Inter. Outfit, the "Inspired" tracks, the old film builder and about 25 clips cut for the earlier film were removed.

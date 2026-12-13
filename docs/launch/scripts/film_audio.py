@@ -24,7 +24,7 @@ SFX = {
     "attention": ("assets/sounds/attention.wav", 0.003, 0.19, 0.32),
 }
 
-# (pic# (picture time, sound, volume override or None)
+# (picture time, sound, volume override or None)
 CUES = [
     # Hook: three missed clicks by hand, then Nudge's click and the hand-off.
     (0.469, "click-c", 0.45), (1.172, "click-c", 0.45), (1.875, "click-c", 0.45),
@@ -48,7 +48,7 @@ CUES = [
     (73.1, "attention", None), (75.469, "click-c", 0.5), (77.344, "click-b", None),
     (78.25, "success", None),
     # Outro.
-    (80.625, "whoosh-e", 0.3), (81.245, "click-b", 0.45),
+    (80.625, "whoosh-e", 0.3), (81.545, "click-b", 0.45),
 ]
 
 # Typing accents: (start, length, volume)

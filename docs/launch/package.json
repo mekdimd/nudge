@@ -3,10 +3,13 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "npm run music",
     "dev": "npx --yes hyperframes@0.9.47 preview",
     "music": "python3 scripts/film_music.py",
     "audio": "python3 scripts/film_audio.py",
+    "precheck": "npm run music",
     "check": "npx --yes hyperframes@0.9.47 check --samples 17",
+    "prerender": "npm run music",
     "render": "npx --yes hyperframes@0.9.47 render --quality delivery --fps 60 -o ../assets/nudge-launch.mp4 && uv run python scripts/finalize_video.py"
   },
   "engines": {

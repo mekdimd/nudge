@@ -158,7 +158,6 @@ def jev():
     assert ranked[0]["id"] == data["choice"].split(":", 1)[1]
     assert abs(sum(row["probability"] for row in ranked) - 1) < 0.0001
     source = load("desktop/vscode-accessibility.png")
-    assert source.copy(0, 168, 760, 552).save(str(A / "browser/jev-score-controls.png"))
     value, p = canvas(1600, 1100, BG)
     text(p, "Jev chooses the next action", 60, 115, 84, INK, QFont.Weight.DemiBold)
     text(p, "Jev ranks options and selects the highest probability.",
