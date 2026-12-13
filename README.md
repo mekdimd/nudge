@@ -139,6 +139,7 @@ uv run nudge                 # Run Nudge. Clicking the close (×) button quits t
 uv run nudge --help          # Show all options.
 uv run nudge --debug         # Open with Peek debug mode enabled.
 uv run nudge --detailed-logs # Include full goals and URLs in logs for debugging.
+uv run nudge --no-vision     # Never use the local vision fallback.
 uv run nudge --keep-running  # Keep running when the bar closes; logs stay in the terminal.
 uv run nudge --background    # Detach from the terminal; logs go to a file.
 uv run nudge --detach        # Same as --background.
@@ -151,13 +152,7 @@ uv run nudge --offline live_caption     # Alternative to --demo chrome-live-capt
 
 When Nudge starts, the terminal shows a banner and a spinner with the current startup step until the bar is ready. Redirected output gets one plain line per step. If startup fails, Nudge names the failed step and prints the error.
 
-Use `--keep-running` to stay attached to the terminal with logs in the terminal. The close button hides the bar, and the hotkey brings it back. Press Ctrl+C or run `nudge --stop` in another terminal to quit.
-
-Use `--background` or its alias `--detach` to run Nudge independently of the terminal. Closing the terminal leaves Nudge running. The close button hides the bar, the hotkey brings it back, and the menu bar or tray icon offers Show and Quit. Run `nudge --stop` to quit. Logs go to `~/Library/Logs/Nudge/nudge.log` on macOS and `%LOCALAPPDATA%\Nudge\nudge.log` on Windows. Background logs rotate at 1 MB and keep 3 backups (`nudge.log.1` through `nudge.log.3`).
-
-By default, logs omit full goals, strip URL paths and queries, and redact API keys. Pass `--detailed-logs` or set `NUDGE_DETAILED_LOGS=1` to log full goals and URLs when debugging. See [background mode and debugging](docs/SETUP.md#background-mode-and-debugging) for commands to clear logs.
-
-Only one Nudge can run per user, including during startup. A second launch reports the existing instance. Background launches wait for initialization and report startup failures. The stop command waits up to five seconds for the owner to exit and reports a failure if it cannot stop. Crashes release ownership automatically.
+With `--keep-running` or `--background`, the close button hides the bar and the hotkey brings it back. `--background` also detaches from the terminal and writes logs to a file. Run `nudge --stop` to quit either one. Only one Nudge runs per user. [Background mode and debugging](docs/SETUP.md#background-mode-and-debugging) covers log locations, log privacy and how to clear logs.
 
 For voice input and spoken approval prompts, set `ELEVENLABS_API_KEY` in .env. "Hey Nudge" is bundled as the default wake word (`WAKE_WORD=hey_nudge`); you can switch to another openWakeWord model such as `hey_jarvis` or a custom `.onnx` file. The orb starts or stops listening. The mic button mutes the microphone, and its menu selects the microphone and controls spoken replies.
 
@@ -183,7 +178,7 @@ Nudge uses vision when the app exposes too few accessibility controls or the nex
 - If a choice is uncertain or an action changes nothing, Nudge asks for your help. Each run is capped at 12 steps.
 - Nudge can follow another app after a step, including a manual focus change. Press Esc or Stop before switching apps during a task.
 
-Confirmation depends on control labels. It cannot identify every consequential action in an unfamiliar app. [Demo notes](docs/DEMO.md) and [setup limits](docs/SETUP.md#support-and-limits) describe the tested scope.
+Confirmation depends on control labels. It cannot identify every consequential action in an unfamiliar app. [Setup limits](docs/SETUP.md#support-and-limits) describe the tested scope.
 
 </details>
 

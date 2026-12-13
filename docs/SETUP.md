@@ -123,7 +123,7 @@ Controls that appear only on hover may be invisible, and testing so far uses Eng
 
 Confirmation uses control labels. Unfamiliar labels can bypass a confirmation rule. Each run is capped at 12 steps; uncertain choices and unchanged screens require your decision.
 
-The [original demo notes](DEMO.md) report macOS workflows. Windows has an implementation, but end-to-end Windows results are not yet reported. The [launch recordings](launch/ASSETS.md#capture-limits) exercise the task loop through a browser capture adapter and do not repeat native desktop tests.
+Live Caption in Chrome, an email in Gmail and playing an artist in Spotify with local vision were run end to end on macOS. Windows has an implementation, but end-to-end Windows results are not yet reported. The [launch recordings](launch/ASSETS.md#capture-limits) exercise the task loop through a browser capture adapter and do not repeat native desktop tests.
 
 ## Install without uv
 
