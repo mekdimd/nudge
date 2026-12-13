@@ -20,7 +20,7 @@ This cut returns to the original film's pacing and structure. It keeps two thing
 Snapshots at 42 times across the film and a one-per-second contact sheet of the delivery file were inspected. They caught three faults, all fixed:
 
 - The 2x Playwright recordings mixed three frame types. scripts/normalize_recording.py rebuilds clean frames.
-- Clips sharing one source file could show another clip's frame. Each page segment is now its own file.
+- Clips sharing one source file could show another clip's frame. Each bank and mail segment is now its own file. The YouTube clips still share one file and render correctly.
 - Overlapping push transitions read as a muddy crossfade, so the incoming window now rises 0.2 seconds later.
 
 The Send confirmation now leaves at the recorded approval, because the recording closes the card on that frame.
@@ -48,3 +48,9 @@ A second pass after review notes:
 | Captures | The bank run downloaded October-2026-statement.pdf in 3 steps. The mail run reached the approved local Send with the edited subject. |
 
 The mix was measured, not heard. Listen before sharing.
+
+A cleanup pass after the review:
+
+- The README banner, GIF and terminal screenshot now show the redesigned bank. The banner's pointer targets the new Statements tab, and the terminal screenshot uses the README capture's log, so its numbers match the interface diagram.
+- build_preview.py reads scene starts from index.html, so the scene crossfades no longer stop it.
+- Every README graphic uses Inter. Outfit, the "Inspired" tracks, the old film builder and about 25 clips cut for the earlier film were removed.

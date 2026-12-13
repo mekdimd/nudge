@@ -212,7 +212,7 @@ def jev():
 
 def main():
     app = QApplication.instance() or QApplication([])
-    assert QFontDatabase.addApplicationFont(str(A / "fonts/Outfit.ttf")) != -1
+    assert QFontDatabase.addApplicationFont(str(A / "fonts/Inter.ttf")) != -1
     OUT.mkdir(exist_ok=True)
     accessibility()
     vision()

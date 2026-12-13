@@ -214,7 +214,7 @@ Nudge uses the [MIT license](LICENSE). Dependencies and media retain their own l
 
 Built with [PySide6](https://doc.qt.io/qtforpython-6/), [Jev from TypeSafe AI](https://docs.typesafe.ai/introduction), [Gemini](https://ai.google.dev/gemini-api/docs), [ElevenLabs](https://elevenlabs.io/docs), [openWakeWord](https://github.com/dscripka/openWakeWord) and [OmniParser](https://github.com/microsoft/OmniParser).
 
-The README structure follows [Best-README-Template](https://github.com/othneildrew/Best-README-Template). The video uses [HyperFrames](https://github.com/heygen-com/hyperframes), Outfit and "Inspired" by Kevin MacLeod under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The README structure follows [Best-README-Template](https://github.com/othneildrew/Best-README-Template). The video uses [HyperFrames](https://github.com/heygen-com/hyperframes) and the Inter typeface. Its music is "Be Happy" by Tioben Neenot ([Jamendo](https://www.jamendo.com/track/1732250)), edited and rearranged, and its typing sound is "Keyboard Typing Sounds" by crz1990 ([Freesound](https://freesound.org/people/crz1990/sounds/135872/)). Both are under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). See [launch film assets](docs/launch/ASSETS.md) for every source.
 
 </details>
 

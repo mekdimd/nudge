@@ -19,8 +19,6 @@ npm run render
 
 The preview opens the HyperFrames timeline editor. Edit there or open the project in the HyperFrames desktop app. index.html and compositions/ define the film. `npm run music` rebuilds the 128 bpm bed from whole bars of the source track. `npm run audio` writes the music, prompts and sound cues into index.html. Rerun both after changing scene timing. Rendering writes ../assets/nudge-launch.mp4, then normalizes the audio and adds the music credit.
 
-scripts/sync_timeline.py, scripts/verify_jev_motion.mjs and scripts/build_preview.py read the structure of the earlier 108-second cut and do not apply to this one.
-
 For visual review:
 
 ~~~bash
@@ -42,7 +40,7 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory docs/launch/demo
 Run these in another terminal:
 
 ~~~bash
-NUDGE_CAPTURE_PROCESSING_HOLD=1.2 node docs/launch/scripts/capture_host.mjs bank 'http://127.0.0.1:8765/?app=bank&theme=light' 'download my October bank statement'
+NUDGE_CAPTURE_PROCESSING_HOLD=1.2 node docs/launch/scripts/capture_host.mjs bank 'http://127.0.0.1:8765/?app=bank' 'download my October bank statement'
 NUDGE_CAPTURE_PROCESSING_HOLD=1.2 node docs/launch/scripts/capture_host.mjs youtube 'https://www.youtube.com/' 'play a tutorial on Excel pivot tables for beginners'
 NUDGE_CAPTURE_PROCESSING_HOLD=1.5 node docs/launch/scripts/capture_host.mjs jev 'https://github.com/microsoft/vscode/issues' 'open Labels in the left sidebar'
 NUDGE_CAPTURE_PROCESSING_HOLD=1.2 node docs/launch/scripts/capture_host.mjs mail 'http://127.0.0.1:8765/?app=mail' "email prof.lee@sfu.ca that I'm sick and will miss today's lecture. Use the subject Absent from lecture today"
@@ -54,9 +52,15 @@ The recordings include browser video at 25 fps, timestamped Qt frames encoded at
 
 The wake script loads the Hey Nudge model and replays voice callbacks into the actual listening UI. It uses no microphone or transcription service.
 
-The December 12, 2026 bank and mail recordings were made at device scale 2, which Playwright wrote as mixed frames. `uv run --with numpy python scripts/normalize_recording.py assets/browser/bank.webm assets/browser/bank-1x.mp4` rebuilds clean 1280 × 800 frames, and the film cuts its page segments from those files.
+The December 12, 2026 bank and mail recordings were made at device scale 2, which Playwright wrote as mixed frames. `uv run --with numpy python scripts/normalize_recording.py assets/browser/bank.webm assets/browser/bank-1x.mp4` rebuilds clean 1280 × 800 frames. Do the same for mail.webm and mail-1x.mp4.
 
-Capture and network timing vary. After recapturing, check page transitions and update media selections and offsets in the current compositions. The editor cut uses continuous bank and YouTube action clips, longer Peek close-ups and prerecorded approval prompts.
+Capture and network timing vary. After recapturing, cut each bank and mail segment from the normalized file and check its offsets in the compositions:
+
+~~~bash
+ffmpeg -ss 18.9 -t 3.75 -i assets/browser/mail-1x.mp4 -vf fps=60 -c:v libx264 -preset slow -crf 14 -pix_fmt yuv420p -an assets/browser/v2-mail-n3.mp4
+~~~
+
+The start and length come from the segment's place in the recording. The YouTube scene plays four clips from youtube-action.mp4, and the approval prompts are prerecorded.
 
 Refresh the wake recording and README artwork from the repository root when their inputs change:
 
@@ -79,15 +83,13 @@ QT_SCALE_FACTOR=2 uv run python docs/launch/scripts/build_desktop_artwork.py --r
 
 To rebuild only the three control recognition graphics, run `uv run python docs/launch/scripts/build_recognition_artwork.py`. The Figma mockup preserves saved local OCR and OmniParser icon detections. Its blue toolbar outlines and the Jev probability scores are illustrative. See [image sources](ASSETS.md#readme-image-sources).
 
-scripts/build_film.py reconstructs the earlier v6 cut. Running it replaces the editor's HTML, media trims and timing. Use it only to reconstruct that earlier cut.
-
-For the earlier cut, build_preview.py builds the poster and the README's single complete bank GIF:
+After rendering the film, build the README's bank GIF from it:
 
 ~~~bash
 uv run python docs/launch/scripts/build_preview.py
 ~~~
 
-The GIF reads the bank interval from the current HTML. It begins with the request, shows Nudge processing and every browser action, then holds its completed feed. It has no terminal intro and must stay below 2.5 MiB.
+The GIF reads the bank and YouTube scene starts from index.html and plays the bank scene from the request to "Statement downloaded." It must stay below 2.5 MiB.
 
 ## Music and effects
 

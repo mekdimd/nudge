@@ -83,7 +83,7 @@ function iris(tl, sel, cx, cy, at, dur = 0.3, ease = "power3.in") {
   );
 }
 
-// Pointer flight on a gentle arc with a fading trail (adapted from motion.js).
+// Pointer flight on a gentle arc with a fading trail.
 function fly(tl, sel, from, to, at, dur) {
   const mid = [
     (from[0] + to[0]) / 2 - (to[1] - from[1]) * 0.06,
