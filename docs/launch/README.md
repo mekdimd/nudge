@@ -1,6 +1,6 @@
 # Nudge launch film
 
-[Watch the launch video](../assets/nudge-launch.mp4). The editable HyperFrames project renders a 108.15-second film at 1920 × 1080 and 60 fps. It introduces the Hey Nudge wake word, downloads a bank statement, plays an Excel tutorial on YouTube, explains Jev through Peek and reviews an email draft. Large Nudge shots show processing before focus moves to the browser. The Jev demo floats candidate probabilities over the browser and connects the winning control to its debug box.
+[Watch the launch video](../assets/nudge-launch.mp4). The editable HyperFrames project renders an 87.15-second film at 1920 × 1080 and 60 fps. It introduces the Hey Nudge wake word, downloads a bank statement, plays an Excel tutorial on YouTube, explains Jev through Peek and reviews an email draft. Recorded pages sit in floating windows, the camera moves in for each click, and Jev's recorded pick and confidence appear above each target.
 
 Bank and mail use fictitious local data. Mail stores a local result without sending email. Real model clients and the task loop run through a browser capture adapter, which does not test native desktop backends. Read [capture limits and media credits](ASSETS.md).
 
@@ -11,14 +11,13 @@ Use Node.js 22 or later, uv, FFmpeg and Google Chrome. From this directory:
 ~~~bash
 npm ci
 npm run dev
-uv run python scripts/sync_timeline.py
+npm run music
+npm run audio
 npm run check
 npm run render
 ~~~
 
-The preview opens the HyperFrames timeline editor. Edit there or open the project in the HyperFrames desktop app. The current index.html and compositions define the film. The sync script refreshes shot-slots.json and audio-cues.json from that HTML. Rendering writes ../assets/nudge-launch.mp4, then normalizes the audio and adds the music credit.
-
-The check command also verifies score growth, the reading hold, reverse seeking and the cursor handoff.
+The preview opens the HyperFrames timeline editor. Edit there or open the project in the HyperFrames desktop app. index.html and compositions/ define the film. `npm run music` rebuilds the 128 bpm bed, assets/music/film-bed.wav, from whole bars of the source track. The bed is not committed, and dev, check and render rebuild it first. `npm run audio` writes the music, prompts and sound cues into index.html. Rerun both after changing scene timing. Rendering writes ../assets/nudge-launch.mp4, then normalizes the audio and adds the music credit.
 
 For visual review:
 
@@ -41,7 +40,7 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory docs/launch/demo
 Run these in another terminal:
 
 ~~~bash
-NUDGE_CAPTURE_PROCESSING_HOLD=1.2 node docs/launch/scripts/capture_host.mjs bank 'http://127.0.0.1:8765/?app=bank&theme=light' 'download my October bank statement'
+NUDGE_CAPTURE_PROCESSING_HOLD=1.2 node docs/launch/scripts/capture_host.mjs bank 'http://127.0.0.1:8765/?app=bank' 'download my October bank statement'
 NUDGE_CAPTURE_PROCESSING_HOLD=1.2 node docs/launch/scripts/capture_host.mjs youtube 'https://www.youtube.com/' 'play a tutorial on Excel pivot tables for beginners'
 NUDGE_CAPTURE_PROCESSING_HOLD=1.5 node docs/launch/scripts/capture_host.mjs jev 'https://github.com/microsoft/vscode/issues' 'open Labels in the left sidebar'
 NUDGE_CAPTURE_PROCESSING_HOLD=1.2 node docs/launch/scripts/capture_host.mjs mail 'http://127.0.0.1:8765/?app=mail' "email prof.lee@sfu.ca that I'm sick and will miss today's lecture. Use the subject Absent from lecture today"
@@ -53,7 +52,15 @@ The recordings include browser video at 25 fps, timestamped Qt frames encoded at
 
 The wake script loads the Hey Nudge model and replays voice callbacks into the actual listening UI. It uses no microphone or transcription service.
 
-Capture and network timing vary. After recapturing, check page transitions and update media selections and offsets in the current compositions. The editor cut uses continuous bank and YouTube action clips, longer Peek close-ups and prerecorded approval prompts.
+The December 12, 2026 bank and mail recordings were made at device scale 2, which Playwright wrote as mixed frames. From docs/launch, `uv run --with numpy python scripts/normalize_recording.py assets/browser/bank.webm /tmp/bank-1x.mp4` rebuilds clean 1280 × 800 frames. Do the same for mail.webm. The normalized files are build inputs and are not committed.
+
+Capture and network timing vary. After recapturing, cut each page segment from the normalized file, and each panel segment from the case's -nudge.mp4, then check the offsets in the compositions. From docs/launch, for example:
+
+~~~bash
+ffmpeg -ss 18.9 -t 3.75 -i assets/browser/mail-nudge.mp4 -vf fps=60 -c:v libx264 -preset slow -crf 14 -pix_fmt yuv420p -an assets/browser/v2-mail-n3.mp4
+~~~
+
+The start and length come from the segment's place in the recording. The YouTube scene plays four clips from youtube-action.mp4, and the approval prompts are prerecorded.
 
 Refresh the wake recording and README artwork from the repository root when their inputs change:
 
@@ -76,19 +83,17 @@ QT_SCALE_FACTOR=2 uv run python docs/launch/scripts/build_desktop_artwork.py --r
 
 To rebuild only the three control recognition graphics, run `uv run python docs/launch/scripts/build_recognition_artwork.py`. The Figma mockup preserves saved local OCR and OmniParser icon detections. Its blue toolbar outlines and the Jev probability scores are illustrative. See [image sources](ASSETS.md#readme-image-sources).
 
-scripts/build_film.py reconstructs the earlier v6 cut. Running it replaces the editor's HTML, media trims and timing. Use it only to reconstruct that earlier cut.
-
-After rendering, build the poster and the README's single complete bank GIF:
+After rendering the film, build the README's bank GIF from it:
 
 ~~~bash
 uv run python docs/launch/scripts/build_preview.py
 ~~~
 
-The GIF reads the bank interval from the current HTML. It begins with the request, shows Nudge processing and every browser action, then holds its completed feed. It has no terminal intro and must stay below 2.5 MiB.
+The GIF reads the bank and YouTube scene starts from index.html and plays the bank scene from the request to "Statement downloaded." It must stay below 2.5 MiB.
 
 ## Music and effects
 
-"Inspired" Kevin MacLeod (incompetech.com). Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The film uses a 108.15-second excerpt, Nudge's actual tones, a soft click effect, keyboard typing and user-added recordings of the draft and Send prompts. Their speech provider is not recorded. Include the [music attribution](ASSETS.md#music-attribution) and [keyboard attribution](ASSETS.md#keyboard-attribution) when sharing the video. The click effect has separate Pixabay rights.
+"Be Happy" by Tioben Neenot, edited and rearranged. Licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The film also uses Nudge's actual tones, Freesound CC0 clicks and whooshes, keyboard typing and user-added recordings of the draft and Send prompts. Their speech provider is not recorded. Include the [music attribution](ASSETS.md#music-attribution) and [keyboard attribution](ASSETS.md#keyboard-attribution) when sharing the video.
 
 ## Project files
 

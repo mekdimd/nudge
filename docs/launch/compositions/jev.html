@@ -1,84 +1,108 @@
 <template>
-<style>
-#jev-score-view{position:absolute;inset:0}
-#jev-score-view .score-caption{top:84px;font-size:64px;white-space:nowrap;opacity:0}
-#jev-score-card{position:absolute;left:1060px;top:290px;width:540px;height:640px;background:#181b20;border:1px solid #4f5a6b;border-radius:22px;color:#f3f4f6;box-shadow:0 34px 90px #0b0f1699,0 0 0 1px #8ce0b733;opacity:0}
-#jev-score-goal{position:absolute;left:26px;right:26px;top:22px;height:44px;border:1px solid #444d5b;border-radius:12px;background:#242a32;display:flex;align-items:center;gap:14px;padding:0 14px;font-size:28px;white-space:nowrap}
-#jev-score-goal span{font-size:28px;color:#aeb7c4}
-#jev-score-card h3{position:absolute;left:26px;top:84px;font-size:34px;line-height:1.1;font-weight:550}
-#jev-score-options{position:absolute;left:26px;right:26px;top:140px}
-.score-row{position:relative;height:100px;padding:10px 18px;opacity:0}
-.score-row .row-fill{position:absolute;inset:0 0 12px;border:2px solid #8ce0b7;background:#23362e;border-radius:14px;opacity:0}
-.score-row .row-label,.score-row .row-prob{position:relative;font-size:40px;font-weight:550;line-height:1.1}
-.score-row .row-prob{float:right;color:#8ce0b7;font-variant-numeric:tabular-nums}
-.score-row .bar-track{position:absolute;left:18px;right:18px;top:62px;height:10px;border-radius:5px;background:#303b37;overflow:hidden}
-.score-row .bar-fill{height:10px;width:100%;border-radius:5px;background:#8ce0b7;transform-origin:0 50%}
-#jev-score-selected{position:absolute;left:26px;right:26px;top:560px;height:56px;border:2px solid #8ce0b7;background:#23362e;border-radius:14px;display:grid;place-items:center;font-size:36px;font-weight:550;opacity:0}
-#jev-score-link{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible}
-#jev-score-link path{fill:none;stroke:#8ce0b7;stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 0 8px #8ce0b799)}
-#jev-score-link circle{fill:#8ce0b7;opacity:0}
-#jev-score-target{position:absolute;left:285px;top:711px;width:248px;height:46px;border:4px solid #8ce0b7;border-radius:8px;box-shadow:0 0 22px #8ce0b799;opacity:0}
-#root{position:absolute;inset:0}.row-glow{position:absolute;border-radius:16px;opacity:0;pointer-events:none}</style>
-<div data-hf-id="hf-ztba" id="root" class="scene" data-composition-id="jev" data-width="1920" data-height="1080" data-duration="25.35"><div data-hf-id="hf-7nrh" id="jev-enable-host" style="position:absolute;inset:0">
-  <div data-hf-id="hf-ld7a" id="jev-enable-window" class="guided-window ui" style="opacity:0;left:274px;top:440px;width:1372px;height:297.92px" data-layout-allow-overflow>
-    <div data-hf-id="hf-ff9v" id="jev-enable-stage" class="guided-stage" data-layout-allow-overlap>
-      <img data-hf-id="hf-osw5" class="guided-media" src="assets/browser/jev-peek-off.png" alt="Nudge interface before enabling Peek">
-      <div data-hf-id="hf-yftb" id="jev-peek-on" class="clip" data-start="1.6" data-duration="0.9" data-track-index="3"><img data-hf-id="hf-85d2" class="guided-media" src="assets/browser/jev-peek-enabled.png" alt="Peek enabled in the full Nudge interface"></div>
-      <img data-hf-id="hf-qf7e" id="peek-human" class="clip actor human" src="assets/human-cursor.svg" alt="" data-layout-ignore data-start="1.15" data-duration="1.35">
-      <div data-hf-id="hf-uz7r" id="peek-click" class="ring" data-layout-ignore></div>
+<style>#root{position:absolute;inset:0}#j-bar{left:274px;top:602.1px;width:1372px;height:297.9px}.hl.hero{top:420px}#j-peek-on{opacity:0}
+#j-head-2,#j-head-3,#j-head-4{font-size:64px;top:104px}#j-head-3,#j-head-4{color:#fff}#j-head-3 .ts{display:inline-block;width:.5em;height:.7em;vertical-align:-.06em;margin-right:.3em;background:#fff;-webkit-mask:url(assets/typesafe.svg) center/contain no-repeat;mask:url(assets/typesafe.svg) center/contain no-repeat}#j-card{position:absolute;left:244px;top:314px;width:432px;height:262px;border-radius:16px;background:#14171ef2;box-shadow:0 0 0 1px #ffffff1f,0 24px 60px -10px #000c;opacity:0;z-index:4}#j-last{opacity:0}#j-dark{background:#07080b;opacity:0}
+#j-boxes{clip-path:inset(0 100% 0 0)}
+#j-scan{position:absolute;left:0;top:0;width:3px;height:712px;background:#7fb0ff;box-shadow:0 0 18px 4px #4f8ef7aa;opacity:0;z-index:3}
+#j-spot{position:absolute;left:14px;top:372px;width:228px;height:144px;border-radius:6px;box-shadow:0 0 0 3000px #000000d6;opacity:0;z-index:4}
+#j-winbox{position:absolute;left:15px;top:473px;width:226px;height:40px;border:3px solid #4f8ef7;border-radius:6px;box-shadow:0 0 18px #4f8ef7aa;opacity:0;z-index:6}
+.j-row{position:absolute;left:252px;height:12px;opacity:0;z-index:5}
+.j-row .barline{position:absolute;left:0;top:0;height:12px;border-radius:6px;background:#dfe5ee;transform-origin:0 50%}
+.j-row .pct{position:absolute;top:-8px;font-weight:650;font-size:21px;color:#fff;white-space:nowrap;font-feature-settings:"tnum" 1}
+.j-tag{position:absolute;padding:5px 11px 6px;border-radius:8px;background:#000;color:#fff;font-size:15px;font-weight:560;white-space:nowrap;opacity:0;z-index:8;transform-origin:0 50%;box-shadow:0 0 0 1px #ffffff26}
+.j-tag i{font-style:normal;color:#8e97a6;margin-right:6px}
+#j-goal{left:252px;top:330px}#j-example{left:252px;top:524px;color:#8e97a6}
+</style>
+<div id="root" class="scene" data-composition-id="jev" data-width="1920" data-height="1080" data-duration="17.175">
+  <div id="j-top" class="layer">
+    <div id="j-bar" class="bar">
+      <img src="assets/browser/jev-peek-off.png" alt="Nudge bar before Peek">
+      <img id="j-peek-on" src="assets/browser/jev-peek-enabled.png" alt="Peek enabled">
     </div>
+    <h2 id="j-head-1" class="hl hero" data-hold><span class="w">Curious</span> <span class="w">how</span> <span class="w">Nudge</span> <span class="w">chooses?</span></h2>
+    <div id="j-peek-ring" class="ring" data-layout-ignore></div>
+    <img id="j-hand" class="actor human" data-motion-blur="off" src="assets/human-cursor.svg" alt="" data-layout-ignore>
   </div>
-</div>
-<div data-hf-id="hf-2pxg" id="jev-enable-caption" class="clip" data-start="0" data-duration="2.5" data-track-index="7" data-beat="jev-enable"><p data-hf-id="hf-8613" class="guidance hero" data-hold>Curious how Nudge works?</p></div><div data-hf-id="hf-ql0k" id="jev-controls-host" style="position:absolute;inset:0"><div data-hf-id="hf-b4ih" id="jev-controls-window" class="guided-window browser" style="opacity:0;left:272.0px;top:200px;width:1376px;height:765.4px" data-layout-allow-overflow><div data-hf-id="hf-zurk" id="jev-controls-stage" class="guided-stage"><img data-hf-id="hf-4k1i" class="guided-media" src="assets/browser/jev-page-idle-viewport.png" alt="VS Code issue tracker"><div data-hf-id="hf-qxg1" id="jev-boxes" class="clip" data-start="2.5" data-duration="6.0" data-track-index="3"><img data-hf-id="hf-d8rr" class="guided-media" src="assets/browser/jev-peek-viewport.png" alt="Actual Peek control outlines"></div></div></div></div><div data-hf-id="hf-14pl" id="jev-controls-caption" class="clip" data-start="2.5" data-duration="6.0" data-track-index="7" data-beat="jev-controls"><p data-hf-id="hf-up9o" class="guidance" data-hold>Nudge draws debug boxes around UI items.</p></div><div data-hf-id="hf-svhi" id="jev-thinking-host" style="position:absolute;inset:0"><div data-hf-id="hf-79jc" id="jev-thinking-window" class="guided-window ui" style="opacity:0;left:274.0px;top:440px;width:1372px;height:331.6923076923077px" data-layout-allow-overflow><div data-hf-id="hf-e3bm" id="jev-thinking-stage" class="guided-stage"><div data-hf-id="hf-x90y" id="jev-thinking-mask" class="ui-mask"><video data-hf-id="hf-7z0c" id="jev-thinking-video" class="clip guided-media" src="assets/browser/jev-thinking.mp4" muted playsinline data-start="8.5" data-duration="3.4" data-track-index="1" data-beat="jev-thinking-video" data-hf-media-start-basis="local"></video></div></div></div><div data-hf-id="hf-gbpa" id="jev-row-glow" class="row-glow" style="left:292px;top:582px;width:420px;height:62px;border:4px solid #4d8dff;box-shadow:0 0 24px #4d8dff88" data-layout-ignore></div></div><div data-hf-id="hf-uvq8" id="jev-thinking-caption" class="clip" data-start="8.5" data-duration="3.4" data-track-index="7" data-beat="jev-thinking"><p data-hf-id="hf-ewl7" class="guidance hero" data-hold>Jev is TypeSafe AI's decision model.</p></div><div data-hf-id="hf-x899" id="jev-deciding-host" style="position:absolute;inset:0"><div data-hf-id="hf-ayq1" id="jev-deciding-window" class="guided-window ui" style="opacity:0;left:274.0px;top:440px;width:1372px;height:428.18461538461537px" data-layout-allow-overflow><div data-hf-id="hf-vgcf" id="jev-deciding-stage" class="guided-stage"><div data-hf-id="hf-9ra9" id="jev-deciding-mask" class="ui-mask"><video data-hf-id="hf-srmz" id="jev-deciding-video" class="clip guided-media" src="assets/browser/jev-deciding.mp4" muted playsinline data-start="11.9" data-duration="2.6" data-track-index="1" data-beat="jev-deciding-video" data-hf-media-start-basis="local"></video></div></div></div></div><div data-hf-id="hf-f0ui" id="jev-deciding-caption" class="clip" data-start="11.9" data-duration="13.45" data-track-index="7" data-beat="jev-deciding"><p data-hf-id="hf-kzrc" class="guidance hero" data-hold>Jev chooses the next action.</p></div><div data-hf-id="hf-8ipk" id="jev-action-host" style="position:absolute;inset:0"><div data-hf-id="hf-dtjh" id="jev-action-window" class="guided-window browser" style="opacity:0;left:272.0px;top:200px;width:1376px;height:765.4px" data-layout-allow-overflow><div data-hf-id="hf-fzhk" id="jev-action-stage" class="guided-stage"><img data-hf-id="hf-aqag" id="jev-action-hold" class="clip guided-media" data-start="14.3" data-duration="5.15" data-track-index="2" src="assets/browser/jev-page-idle-viewport.png" alt="VS Code issue tracker before the Labels click"><img data-hf-id="hf-akzi" id="jev-action-final" class="clip guided-media" data-start="24.95" data-duration="0.4" data-track-index="2" src="assets/browser/jev-action-final.png" alt="VS Code Labels page after Nudge clicks"><div data-hf-id="hf-pu0l" id="jev-chosen-boxes" style="z-index:2" class="clip" data-start="14.3" data-duration="8.39" data-track-index="3"><div data-hf-id="hf-npnd" id="jev-chosen-layer" style="position:absolute;inset:0"><img data-hf-id="hf-eo3a" class="guided-media" src="assets/browser/jev-selected-viewport.png" alt="Peek outlines with Labels selected"><div data-hf-id="hf-4xlt" class="focus-spotlight" style="opacity:1;--spot-x:9.961%;--spot-y:69.803%;mask-image:radial-gradient(ellipse 12% 10% at var(--spot-x) var(--spot-y),transparent 0%,transparent 45%,black 85%)"></div><div data-hf-id="hf-d3fj" style="position:absolute;z-index:4;left:19.0625px;top:517.275px;width:236px;height:34px;border:3px solid #5087ed;border-radius:6px"></div></div></div><video data-hf-id="hf-e9by" id="jev-action-video" class="clip guided-media" src="assets/browser/jev-action.mp4" muted playsinline data-start="19.45" data-duration="5.6" data-track-index="1" data-beat="jev-action-video" data-hf-media-start-basis="local"></video><svg data-hf-id="hf-t8ki" class="cursor-trail" aria-hidden="true" data-layout-ignore><path data-hf-id="hf-j9z8" id="jev-action-cursor-trail-0"/><path data-hf-id="hf-k1n1" id="jev-action-cursor-trail-1"/><path data-hf-id="hf-nzr2" id="jev-action-cursor-trail-2"/><path data-hf-id="hf-u5gv" id="jev-action-cursor-trail-3"/></svg><img data-hf-id="hf-iisu" id="jev-action-cursor" class="clip actor" src="assets/pointer.png" alt="" data-layout-ignore data-start="14.3" data-duration="10.75"><div data-hf-id="hf-5r26" id="jev-action-ring" class="ring" data-layout-ignore></div></div></div></div>
-<div data-hf-id="hf-5s61" id="jev-scoring" class="clip" data-start="16.9" data-duration="5.15" data-track-index="5" data-beat="jev-scoring" data-score-hold="21.05,21.55" data-layout-allow-overlap>
-  <div data-hf-id="hf-6o1p" id="jev-score-view" data-layout-allow-overlap>
-    <p data-hf-id="hf-6ujf" class="guidance score-caption" data-hold>Jev ranks options and selects the highest probability.</p>
-    <svg data-hf-id="hf-sjk7" id="jev-score-link" viewBox="0 0 1920 1080" aria-hidden="true" data-layout-ignore><path data-hf-id="hf-9y0b" id="jev-score-connector" d="M 1086 474 C 860 474 760 734 533 734"/><circle data-hf-id="hf-kfx7" id="jev-link-start" cx="1086" cy="474" r="8"/><circle data-hf-id="hf-zxv9" id="jev-link-end" cx="533" cy="734" r="8"/></svg>
-    <div data-hf-id="hf-oe4g" id="jev-score-target" data-layout-ignore></div>
-    <div data-hf-id="hf-1q2s" id="jev-score-card" data-layout-allow-overlap>
-      <div data-hf-id="hf-u2hz" id="jev-score-goal"><span data-hf-id="hf-tzx6">Goal</span><strong data-hf-id="hf-w520">Show the project labels</strong></div>
-      <h3 data-hf-id="hf-99a5">Example probabilities</h3>
-      <div data-hf-id="hf-521k" id="jev-score-options" data-layout-allow-overlap>
-        <div data-hf-id="hf-0s9o" id="jev-score-labels" class="score-row" data-probability="0.55" data-layout-allow-overlap><div data-hf-id="hf-x9ym" class="row-fill"></div><span data-hf-id="hf-puux" class="row-label">Labels</span><span data-hf-id="hf-h9to" class="row-prob"><span data-hf-id="hf-8oqz" id="jev-prob-labels">0</span>%</span><div data-hf-id="hf-2kxp" class="bar-track"><div data-hf-id="hf-2dqc" id="jev-bar-labels" class="bar-fill"></div></div></div>
-        <div data-hf-id="hf-v2nv" id="jev-score-views" class="score-row" data-probability="0.22" data-layout-allow-overlap><span data-hf-id="hf-1u8g" class="row-label">Views</span><span data-hf-id="hf-m8vo" class="row-prob"><span data-hf-id="hf-tcz6" id="jev-prob-views">0</span>%</span><div data-hf-id="hf-dok1" class="bar-track"><div data-hf-id="hf-in69" id="jev-bar-views" class="bar-fill"></div></div></div>
-        <div data-hf-id="hf-m32m" id="jev-score-projects" class="score-row" data-probability="0.14" data-layout-allow-overlap><span data-hf-id="hf-ljq0" class="row-label">Projects</span><span data-hf-id="hf-l1yl" class="row-prob"><span data-hf-id="hf-2mnq" id="jev-prob-projects">0</span>%</span><div data-hf-id="hf-evh4" class="bar-track"><div data-hf-id="hf-rh2v" id="jev-bar-projects" class="bar-fill"></div></div></div>
-        <div data-hf-id="hf-5tdf" id="jev-score-milestones" class="score-row" data-probability="0.09" data-layout-allow-overlap><span data-hf-id="hf-81jh" class="row-label">Milestones</span><span data-hf-id="hf-lg9m" class="row-prob"><span data-hf-id="hf-ya2v" id="jev-prob-milestones">0</span>%</span><div data-hf-id="hf-eh63" class="bar-track"><div data-hf-id="hf-9tl8" id="jev-bar-milestones" class="bar-fill"></div></div></div>
+  <div id="j-dark" class="layer"></div>
+  <div id="j-cam" class="cam" data-layout-allow-overflow>
+    <div id="j-win" class="win dark" data-layout-allow-overflow style="left:320px;top:214px;width:1280px;height:758px;opacity:0">
+      <div class="chrome"><i></i><i></i><i></i><div class="url" data-layout-ignore><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="5" width="8" height="6" rx="1.5" fill="#9aa4b1"/><path d="M4 5V3.6a2 2 0 0 1 4 0V5" fill="none" stroke="#9aa4b1" stroke-width="1.4"/></svg>github.com/microsoft/vscode/issues</div></div>
+      <div class="view">
+        <img src="assets/browser/jev-page-idle-viewport.png" alt="VS Code issue tracker">
+        <img id="j-boxes" src="assets/browser/jev-peek-viewport.png" alt="Peek debug boxes">
+        <div id="j-scan" data-layout-ignore></div>
+        <img id="j-last" src="assets/browser/jev-action-last.png" alt="Labels page after the click">
+        <video id="j-action" class="clip" src="assets/browser/jev-action.mp4" muted playsinline data-start="13.125" data-duration="3.45" data-media-start="2.8" data-track-index="3" data-hf-media-start-basis="local"></video>
+        <div id="j-spot" data-layout-ignore></div>
+        <div id="j-card" data-layout-ignore></div>
+        <div id="j-winbox" data-layout-ignore></div>
+        <p id="j-goal" class="j-tag"><i>Goal</i>Show the project labels</p>
+        <div id="j-row-views" class="j-row" style="top:395px" data-p="22"><div class="barline" style="width:123px"></div><span class="pct" style="left:137px"><span id="j-n-views">0</span>%</span></div>
+        <div id="j-row-projects" class="j-row" style="top:427px" data-p="14"><div class="barline" style="width:78px"></div><span class="pct" style="left:92px"><span id="j-n-projects">0</span>%</span></div>
+        <div id="j-row-milestones" class="j-row" style="top:459px" data-p="9"><div class="barline" style="width:50px"></div><span class="pct" style="left:64px"><span id="j-n-milestones">0</span>%</span></div>
+        <div id="j-row-labels" class="j-row" style="top:491px" data-p="55"><div class="barline" style="width:308px"></div><span class="pct" style="left:322px"><span id="j-n-labels">0</span>%</span></div>
+        <p id="j-example" class="j-tag">Example probabilities</p>
       </div>
-      <div data-hf-id="hf-2b68" id="jev-winner-caption" class="clip" data-start="19.8" data-duration="2.25" data-track-index="6" data-beat="jev-winner"><div data-hf-id="hf-ymu1" id="jev-score-selected">Selected: Labels</div></div>
     </div>
+    <svg class="cursor-trail" aria-hidden="true" data-layout-ignore><path id="j-cursor-trail-0"/></svg>
+    <div id="j-ring" class="ring" data-layout-ignore></div>
+    <img id="j-cursor" class="actor" data-motion-blur="off" src="assets/pointer.png" alt="" data-layout-ignore>
   </div>
-</div>
+  <h2 id="j-head-2" class="hl top" data-hold><span class="w">Peek</span> <span class="w">shows</span> <span class="w">a</span> <span class="w key">debug</span> <span class="w key">box</span> <span class="w">around</span> <span class="w">every</span> <span class="w">control.</span></h2>
+  <h2 id="j-head-3" class="hl top" data-hold><i class="ts w"></i><span class="w key">Jev,</span> <span class="w">TypeSafe</span> <span class="w">AI's</span> <span class="w">decision</span> <span class="w">model,</span> <span class="w">weighs</span> <span class="w">them.</span></h2>
+  <h2 id="j-head-4" class="hl top" data-hold><span class="w">Highest</span> <span class="w">probability</span> <span class="w key">wins.</span></h2>
+  <div id="j-cap-3" class="cap"><span class="ci nudge"><i></i></span>Then Nudge clicks it.</div>
 </div>
 <script>{const tl=gsap.timeline({paused:true});
-tl.fromTo("#jev-enable-window",{opacity:0,x:60},{opacity:1,x:0,duration:.3,ease:"power2.out"},0);
-launchFocus(tl,"#jev-enable-stage",[1223.5,57.8],.45,1372,297.92,1.55,.65);
-launchMove(tl,"#peek-human",[1010,145],[1223.5,57.8],1.15,.35);
-launchClick(tl,"#peek-human","#peek-click",[1223.5,57.8],1.6);
-tl.to("#peek-human",{opacity:0,duration:.12},2.1);
-tl.to("#jev-enable-window",{opacity:0,duration:.25},2.25);
-tl.fromTo("#jev-controls-window",{opacity:0,x:-60},{opacity:1,x:0,duration:.3,ease:"power2.out"},2.5);tl.to("#jev-controls-window",{opacity:0,duration:.2},8.3);tl.fromTo("#jev-boxes img",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0 0 0)",duration:.8,ease:"power2.inOut"},3.4);launchFocus(tl,"#jev-controls-stage",[279.5,118.3],4.4,1376,765.4,1.8,0.8);launchFocus(tl,"#jev-controls-stage",[688,354.8],5.5,1376,765.4,1.8,0.9);launchFocus(tl,"#jev-controls-stage",[139.8,473],6.6,1376,765.4,1.8,0.9);launchRelease(tl,"#jev-controls-stage",7.7,.55);tl.fromTo("#jev-thinking-window",{opacity:0,x:60},{opacity:1,x:0,duration:.3,ease:"power2.out"},8.5);tl.to("#jev-thinking-window",{opacity:0,duration:.2},11.5);tl.fromTo("#jev-row-glow",{opacity:0,scale:1.12},{opacity:1,scale:1,duration:.4,ease:"power3.out"},8.9);tl.to("#jev-row-glow",{scale:1.04,duration:.5,ease:"sine.inOut",yoyo:true,repeat:2},9.35);tl.to("#jev-row-glow",{opacity:0,duration:.2},11.5);tl.set("#jev-thinking-mask",{clipPath:"inset(0 0 4.523px 0 round 44px)"},8.5);tl.fromTo("#jev-deciding-window",{opacity:0,x:60},{opacity:1,x:0,duration:.3,ease:"power2.out"},11.9);tl.to("#jev-deciding-window",{opacity:0,duration:.25},14.1);tl.set("#jev-deciding-mask",{clipPath:"inset(0 0 4.523px 0 round 44px)"},11.9);tl.fromTo("#jev-action-window",{opacity:0,x:-60},{opacity:1,x:0,duration:.3,ease:"power2.out"},14.3);tl.to("#jev-action-window",{opacity:0,duration:.55,ease:"power2.inOut"},24.8);tl.to("#jev-deciding-caption p",{opacity:0,duration:.55,ease:"power2.inOut"},24.8);launchMove(tl,"#jev-action-cursor",[860,270],[137.062, 534.275],22.42,.3);launchClick(tl,"#jev-action-cursor","#jev-action-ring",[137.062, 534.275],22.72);tl.to("#jev-action-cursor",{opacity:0,duration:.15},23.37);tl.to("#jev-chosen-layer",{opacity:0,duration:.18},22.48);launchFocus(tl,"#jev-action-stage",[137.062,534.275],14.8,1376,765.4,1.8,.8);launchRelease(tl,"#jev-action-stage",16.2,.6);tl.to("#jev-deciding-caption p",{y:-222,scale:.857,transformOrigin:"50% 0%",duration:.45,ease:"power2.inOut"},14.1);
-// Float the ranking card over the live page, then link the winner to its debug box.
-tl.to("#jev-deciding-caption p",{opacity:0,duration:.25},16.9);
-tl.fromTo("#jev-score-view .score-caption",{opacity:0,y:12},{opacity:1,y:0,duration:.4,ease:"power2.out"},17.0);
-tl.fromTo("#jev-score-card",{opacity:0,scale:.82,x:50,transformOrigin:"0% 30%"},{opacity:1,scale:1,x:0,duration:.55,ease:"back.out(1.5)"},16.9);
-tl.to("#jev-score-card",{y:-6,duration:.9,ease:"sine.inOut",yoyo:true,repeat:3},17.45);
-tl.fromTo(".score-row",{opacity:0,y:12},{opacity:1,y:0,duration:.35,stagger:.08,ease:"power3.out"},17.45);
-["labels","views","projects","milestones"].forEach((name)=>{
-  const probability=Number(document.querySelector("#jev-score-"+name).dataset.probability);
-  tl.fromTo("#jev-bar-"+name,{scaleX:0},{scaleX:probability,duration:1.6,ease:"power2.inOut"},17.9);
-  tl.fromTo("#jev-prob-"+name,{textContent:0},{textContent:probability*100,snap:{textContent:1},duration:1.6,ease:"power2.inOut"},17.9);
+const C="#j-cam",PEEK=[1497.5,659.9];
+riseIn(tl,"#j-top",0,200,0.9);
+hlIn(tl,"#j-head-1 .w",0.1);
+tl.set("#j-hand",{x:1330,y:930,opacity:1},0.9);
+glide(tl,"#j-hand",PEEK,1.2,0.6,"power3.out");
+press(tl,"#j-hand","#j-peek-ring",PEEK,1.875);
+tl.set("#j-peek-on",{opacity:1},1.9);
+liftOut(tl,"#j-top",2.75,-220,0.55);
+riseIn(tl,"#j-win",3.0,320,0.95);
+// Peek draws its boxes across the page.
+hlIn(tl,"#j-head-2 .w",3.1,0.045);
+keyIn(tl,"#j-head-2 .key .c",3.7);
+tl.set("#j-scan",{opacity:1,x:0},3.45);
+tl.to("#j-scan",{x:1280,duration:0.8,ease:"power2.inOut"},3.45);
+tl.to("#j-boxes",{clipPath:"inset(0 0% 0 0)",duration:0.8,ease:"power2.inOut"},3.45);
+tl.set("#j-scan",{opacity:0},4.25);
+hlOut(tl,"#j-head-2 .w",6.2);
+// Jev: a calm push onto the candidates. The frame goes dark around them.
+look(tl,C,657,677,2.2,6.1,1.6,"power2.inOut");
+tl.to("#j-dark",{opacity:1,duration:1.0,ease:"power2.inOut"},6.2);
+tl.to("#j-spot",{opacity:1,duration:0.8,ease:"power2.inOut"},6.5);
+hlIn(tl,"#j-head-3 .w",6.9,0.06);
+keyIn(tl,"#j-head-3 .key .c",7.6,"#9fc2ff");
+const fadeIn=(sel,t)=>tl.fromTo(sel,{opacity:0,x:-14},{opacity:1,x:0,duration:0.6,ease:"power3.out"},t);
+tl.fromTo("#j-card",{opacity:0,scale:0.97},{opacity:1,scale:1,duration:0.6,ease:"power3.out"},7.1);
+fadeIn("#j-goal",7.3);
+["views","projects","milestones","labels"].forEach((n,i)=>{
+  const row="#j-row-"+n,p=Number(document.querySelector(row).dataset.p),t=7.7+i*0.15;
+  tl.to(row,{opacity:1,duration:0.3},t);
+  tl.fromTo(row+" .barline",{scaleX:0},{scaleX:1,duration:1.5,ease:"power2.inOut"},t);
+  tl.fromTo("#j-n-"+n,{textContent:0},{textContent:p,snap:{textContent:1},duration:1.5,ease:"power2.inOut"},t);
 });
-tl.to("#jev-score-labels .row-fill",{opacity:1,duration:.3},19.8);
-tl.to("#jev-score-views,#jev-score-projects,#jev-score-milestones",{opacity:.48,duration:.3},19.8);
-tl.fromTo("#jev-score-selected",{opacity:0,scale:.9},{opacity:1,scale:1,duration:.3,ease:"back.out(2)"},19.8);
-const connector=document.querySelector("#jev-score-connector").getTotalLength();
-tl.set("#jev-score-connector",{strokeDasharray:connector,strokeDashoffset:connector},16.9);
-tl.fromTo("#jev-link-start",{opacity:0,scale:0,transformOrigin:"50% 50%"},{opacity:1,scale:1,duration:.2,ease:"back.out(2)"},20.2);
-tl.to("#jev-score-connector",{strokeDashoffset:0,duration:.6,ease:"power2.inOut"},20.2);
-tl.fromTo("#jev-link-end",{opacity:0,scale:0,transformOrigin:"50% 50%"},{opacity:1,scale:1,duration:.2,ease:"back.out(2)"},20.75);
-tl.fromTo("#jev-score-target",{opacity:0,scale:1.15},{opacity:1,scale:1,duration:.3,ease:"back.out(2)"},20.75);
-tl.to("#jev-score-card",{opacity:0,scale:.9,x:30,duration:.35,ease:"power2.in"},21.55);
-tl.to("#jev-score-connector",{strokeDashoffset:connector,duration:.35,ease:"power2.in"},21.55);
-tl.to("#jev-link-start,#jev-link-end,#jev-score-target,#jev-score-view .score-caption",{opacity:0,duration:.35},21.55);
+fadeIn("#j-example",8.3);
+hlOut(tl,"#j-head-3 .w",9.95);
+hlIn(tl,"#j-head-4 .w",10.2);
+tl.to("#j-row-labels .barline",{backgroundColor:"#4f8ef7",duration:0.3},10.3125);
+tl.to("#j-row-labels .pct",{color:"#9fc2ff",duration:0.3},10.3125);
+tl.to("#j-winbox",{opacity:1,duration:0.4,ease:"power2.out"},10.3125);
+tl.to("#j-row-views,#j-row-projects,#j-row-milestones",{opacity:0.32,duration:0.4},10.3125);
+keyIn(tl,"#j-head-4 .key .c",10.6,"#9fc2ff");
+hlOut(tl,"#j-head-4 .w",12.2);
+// Release, then the real click on Labels.
+tl.to("#j-spot,#j-card,#j-goal,#j-example,.j-row,#j-winbox,#j-boxes",{opacity:0,duration:0.4},12.45);
+tl.to("#j-dark",{opacity:0,duration:0.8,ease:"power2.inOut"},12.45);
+look(tl,C,960,560,1.15,12.45,0.9);
+capShow(tl,"#j-cap-3",12.6,16.3);
+fly(tl,"#j-cursor",[1000,420],[447.5,757],12.95,0.55);
+press(tl,"#j-cursor","#j-ring",[447.5,757],13.594);
+tl.to("#j-cursor",{opacity:0,duration:0.2},14.3);
+tl.set("#j-last",{opacity:1},14.0);
+liftOut(tl,C,16.55,-220,0.55);
 window.__timelines["jev"]=tl;}</script>
 </template>

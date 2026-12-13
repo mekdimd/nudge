@@ -131,7 +131,7 @@ def main():
     args = parser.parse_args()
     os.environ["QT_QPA_PLATFORM"] = "offscreen"
     app = QApplication.instance() or QApplication([])
-    assert QFontDatabase.addApplicationFont(str(A / "fonts/Outfit.ttf")) != -1
+    assert QFontDatabase.addApplicationFont(str(A / "fonts/Inter.ttf")) != -1
     DESKTOP.mkdir(exist_ok=True)
     OUT.mkdir(exist_ok=True)
     if args.refresh_sources:

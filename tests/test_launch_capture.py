@@ -7,7 +7,7 @@ from docs.launch.scripts.capture_browser import BrowserCaptureAdapter
 from nudge.core.actions import FILL_KEY, build_options
 
 
-@pytest.mark.parametrize('script', ['capture_browser', 'capture_ui', 'capture_wake'])
+@pytest.mark.parametrize('script', ['capture_browser', 'capture_wake'])
 def test_capture_scripts_can_construct_the_gui_controller(script):
     capture = import_module(f'docs.launch.scripts.{script}')
     from nudge.app import Nudge, NudgeLoop

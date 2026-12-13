@@ -33,7 +33,7 @@ def load(name):
     return image
 
 
-def font(size, family="Outfit", weight=QFont.Weight.Medium):
+def font(size, family="Inter", weight=QFont.Weight.Medium):
     value = QFont(family)
     value.setPixelSize(size)
     value.setWeight(weight)
@@ -68,14 +68,15 @@ def banner():
     text(p, "Computer control for", 105, 305, 60)
     text(p, "limited dexterity", 105, 390, 60)
     image(p, load("browser/bank-page-idle.png"), 800, 55, 920)
-    target = QPointF(800 + 107.5 * 920 / 1280, 55 + 258 * 920 / 1280)
+    # The Statements tab in the 1280-wide page capture.
+    target = QPointF(800 + 501 * 920 / 1280, 55 + 63 * 920 / 1280)
     for offset, alpha, width in [(0, 160, 7), (12, 65, 4), (24, 30, 3)]:
-        path = QPainterPath(QPointF(1510, 485 + offset))
+        path = QPainterPath(QPointF(1480, 440 + offset))
         path.cubicTo(
-            1350,
-            590 + offset,
-            1010,
-            440 + offset,
+            1450,
+            300 + offset,
+            1330,
+            190 + offset,
             target.x(),
             target.y() + offset * 0.1,
         )
@@ -143,8 +144,9 @@ def anatomy():
 
 
 def terminal():
-    raw = (A / "browser/bank-console.log").read_text()
-    lines = [line for line in raw.splitlines() if not line.startswith("{")]
+    # The README run, so the numbers match the interface picture.
+    raw = (A / "readme/bank-console.log").read_text()
+    lines = [line for line in raw.splitlines() if line.strip() and not line.startswith("{")]
     value, p = canvas(1600, 130 + len(lines) * 42, "#11151c")
     text(p, "nudge / bank run", 55, 54, 27, "#aeb8c8")
     p.setPen(QPen(QColor("#29313d"), 1))
@@ -200,7 +202,7 @@ def main():
     )
     args = parser.parse_args()
     _app = QApplication.instance() or QApplication([])
-    assert QFontDatabase.addApplicationFont(str(A / "fonts/Outfit.ttf")) != -1
+    assert QFontDatabase.addApplicationFont(str(A / "fonts/Inter.ttf")) != -1
     OUT.mkdir(exist_ok=True)
     builders = {"banner": banner, "interface": anatomy, "terminal": terminal}
     for name in args.only:

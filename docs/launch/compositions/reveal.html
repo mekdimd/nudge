@@ -1,5 +1,23 @@
 <template>
-<style>#root{position:absolute;inset:0}.wordmark{left:300px;top:365px;font-size:250px}.reveal-intro{position:absolute;left:314px;top:286px;font-size:76px;font-weight:450;color:var(--ink)}.reveal-tagline{position:absolute;left:314px;top:655px;font-size:70px;line-height:1.1;font-weight:450;letter-spacing:-2px;color:var(--ink)}</style>
-<div data-hf-id="hf-22lw" id="root" class="scene" data-composition-id="reveal" data-width="1920" data-height="1080" data-duration="3.0"><div data-hf-id="hf-yrdq" id="reveal-title" data-hold><p data-hf-id="hf-in8i" class="reveal-intro">Meet</p><h1 data-hf-id="hf-k3pc" class="wordmark">Nudge</h1></div><p data-hf-id="hf-cw63" id="reveal-tagline" class="reveal-tagline" data-hold>Computer control for<br data-hf-id="hf-x5px">limited dexterity</p><img data-hf-id="hf-8wn7" id="reveal-cursor" class="actor" src="assets/pointer.png" alt="" data-layout-ignore></div>
-<script>{const tl=gsap.timeline({paused:true});tl.set("#reveal-cursor",{x:1240,y:365,scale:2.3,opacity:1});tl.fromTo("#reveal-title",{y:45,opacity:0},{y:0,opacity:1,duration:.3,ease:"power3.out"},.06);tl.fromTo("#reveal-tagline",{y:24,opacity:0},{y:0,opacity:1,duration:.4,ease:"power3.out"},.45);window.__timelines["reveal"]=tl;}</script>
+<style>#root{position:absolute;inset:0}#r-meet{left:452px;top:250px;color:var(--soft)}#r-word{left:430px;top:318px}#r-tag{left:448px;top:640px}</style>
+<div id="root" class="scene" data-composition-id="reveal" data-width="1920" data-height="1080" data-duration="4.05">
+  <p id="r-meet" class="tagline" data-hold><span class="w">Meet</span></p>
+  <h1 id="r-word" class="wordmark" data-hold><span class="w">N</span><span class="w">u</span><span class="w">d</span><span class="w">g</span><span class="w">e</span></h1>
+  <p id="r-tag" class="tagline" data-hold><span class="w">Computer</span> <span class="w">control</span> <span class="w">for</span> <span class="w">limited</span> <span class="w">dexterity</span></p>
+  <img id="r-cursor" class="actor" data-motion-blur="off" src="assets/pointer.png" alt="" data-layout-ignore>
+</div>
+<script>{const tl=gsap.timeline({paused:true});
+tl.set("#r-cursor",{x:1262,y:366,scale:3.3,opacity:1},0);
+hlIn(tl,"#r-meet .w",0,0,0.6);
+hlIn(tl,"#r-word .w",0.1,0.045,0.75);
+// The pointer gives the wordmark a small nudge as it lands.
+tl.to("#r-cursor",{x:1236,rotation:-8,duration:0.16,ease:"power2.out"},0.32);
+tl.to("#r-cursor",{x:1262,rotation:0,duration:0.5,ease:"back.out(2.4)"},0.48);
+tl.fromTo("#r-word .w:last-child",{x:0},{x:-10,duration:0.12,ease:"power2.out",yoyo:true,repeat:1},0.4);
+hlIn(tl,"#r-tag .w",0.94,0.06,0.65);
+hlOut(tl,"#r-meet .w,#r-word .w,#r-tag .w",3.3,0.015,0.34);
+// Into the orb of Nudge's bar in the next shot.
+tl.to("#r-cursor",{x:320,y:702,scale:0.45,duration:0.62,ease:"power3.inOut"},3.38);
+tl.to("#r-cursor",{opacity:0,duration:0.14},3.94);
+window.__timelines["reveal"]=tl;}</script>
 </template>
