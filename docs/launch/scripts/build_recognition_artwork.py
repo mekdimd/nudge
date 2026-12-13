@@ -14,8 +14,7 @@ INK = "#f3f4f6"
 MUTED = "#d3d9e2"
 BLUE = "#609eff"
 ORANGE = "#ffaf40"
-# Jev's pick, the light blue the film uses for picks.
-PICK = "#9fc2ff"
+MINT = "#8ce0b7"
 
 
 def panel(painter, rect, fill="#20262e", stroke="#444d5b", width=1.5):
@@ -184,19 +183,19 @@ def jev():
         yy = y + 34 + i * 105
         win = i == 0
         if win:
-            panel(p, QRectF(x - 16, yy - 4, w + 32, 95), "#1c2a42", PICK, 2)
+            panel(p, QRectF(x - 16, yy - 4, w + 32, 95), "#23362e", MINT, 2)
         text(p, row["label"], x + 5, yy + 35, 36, INK if win else MUTED,
              QFont.Weight.DemiBold if win else QFont.Weight.Medium)
         p.setFont(font(39, weight=QFont.Weight.DemiBold))
-        p.setPen(QColor(PICK if win else MUTED))
+        p.setPen(QColor(MINT))
         p.drawText(QRectF(x + w - 160, yy - 2, 150, 48),
                    Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter,
                    f"{row['probability'] * 100:.0f}%")
         p.setPen(Qt.PenStyle.NoPen)
-        p.setBrush(QColor(PICK if win else "#5a7bb0"))
+        p.setBrush(QColor(MINT if win else "#65a98a"))
         p.drawRoundedRect(QRectF(x + 5, yy + 57, (w - 10) * row["probability"], 9), 4, 4)
     chosen = QRectF(951, 871, 563, 65)
-    panel(p, chosen, "#1c2a42", PICK)
+    panel(p, chosen, "#23362e", MINT)
     p.setFont(font(34, weight=QFont.Weight.DemiBold))
     p.setPen(QColor(INK))
     p.drawText(chosen, Qt.AlignmentFlag.AlignCenter, f"Selected: {winner['label']}")
