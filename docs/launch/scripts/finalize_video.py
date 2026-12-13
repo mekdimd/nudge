@@ -7,11 +7,12 @@ import tempfile
 
 VIDEO = Path(__file__).resolve().parents[2] / "assets" / "nudge-launch.mp4"
 CREDIT = (
-    '"Inspired" Kevin MacLeod (incompetech.com). Licensed under '
-    "Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/. "
+    '"Be Happy" by Tioben Neenot (https://www.jamendo.com/track/1732250), '
+    "edited and rearranged. Licensed under CC BY 3.0. "
+    "https://creativecommons.org/licenses/by/3.0/. "
     '"Keyboard Typing Sounds" by crz1990, CC BY 3.0. '
     "https://freesound.org/people/crz1990/sounds/135872/. "
-    "https://creativecommons.org/licenses/by/3.0/"
+    "Click and whoosh effects from Freesound under CC0."
 )
 
 

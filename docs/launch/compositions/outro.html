@@ -1,5 +1,18 @@
 <template>
-<style>#root{position:absolute;inset:0}.closing-line{width:1080px;font-size:78px;line-height:1.08;top:540px;white-space:pre-line}.repository{top:790px;font-size:58px}</style>
-<div data-hf-id="hf-psu9" id="root" class="scene" data-composition-id="outro" data-width="1920" data-height="1080" data-duration="4.6"><h1 data-hf-id="hf-hrpo" id="outro-word" class="wordmark">Nudge</h1><p data-hf-id="hf-mwk0" id="outro-line" class="closing-line" data-var-text="tagline" data-hold>Computer control for<br data-hf-id="hf-x5px">limited dexterity</p><p data-hf-id="hf-14k5" class="repository" data-var-text="repository" data-hold>github.com/mekdimd/nudge</p><img data-hf-id="hf-ark9" id="outro-cursor" class="actor" src="assets/pointer.png" alt="" data-layout-ignore></div>
-<script>{const tl=gsap.timeline({paused:true});tl.fromTo("#outro-word",{x:-55,opacity:0},{x:0,opacity:1,duration:.23,ease:"power3.out"},0);tl.fromTo("#outro-line",{y:20,opacity:0},{y:0,opacity:1,duration:.25,ease:"power3.out"},.12);tl.fromTo("#outro-cursor",{x:1510,y:710,scale:1.8,rotation:14},{x:1360,y:390,scale:2.3,rotation:0,opacity:1,duration:.3,ease:"power3.out"},.04);window.__timelines["outro"]=tl;}</script>
+<style>#root{position:absolute;inset:0}#o-word{left:430px;top:318px}#o-tag{left:448px;top:640px}#o-repo{left:450px;top:752px;font-size:44px;font-weight:500;color:var(--soft);letter-spacing:-0.02em}</style>
+<div id="root" class="scene" data-composition-id="outro" data-width="1920" data-height="1080" data-duration="6.525">
+  <h1 id="o-word" class="wordmark" data-hold><span class="w">N</span><span class="w">u</span><span class="w">d</span><span class="w">g</span><span class="w">e</span></h1>
+  <p id="o-tag" class="tagline" data-var-text="tagline" data-hold>Computer control for limited dexterity</p>
+  <p id="o-repo" class="tagline" data-var-text="repository" data-hold>github.com/mekdimd/nudge</p>
+  <div id="o-ring" class="ring" data-layout-ignore></div>
+  <img id="o-cursor" class="actor" data-motion-blur="off" src="assets/pointer.png" alt="" data-layout-ignore>
+</div>
+<script>{const tl=gsap.timeline({paused:true});
+hlIn(tl,"#o-word .w",0.05,0.045,0.75);
+tl.fromTo("#o-cursor",{x:1720,y:1000,scale:1.6,rotation:12,opacity:0},{x:1262,y:366,scale:3.3,rotation:0,opacity:1,duration:0.8,ease:"expo.out"},0);
+tl.to("#o-cursor",{x:1236,rotation:-8,duration:0.16,ease:"power2.out"},0.82);
+tl.to("#o-cursor",{x:1262,rotation:0,duration:0.5,ease:"back.out(2.4)"},0.98);
+tl.fromTo("#o-tag",{y:30,opacity:0,filter:"blur(6px)"},{y:0,opacity:1,filter:"blur(0px)",duration:0.7,ease:"expo.out"},0.94);
+tl.fromTo("#o-repo",{y:30,opacity:0,filter:"blur(6px)"},{y:0,opacity:1,filter:"blur(0px)",duration:0.7,ease:"expo.out"},1.41);
+window.__timelines["outro"]=tl;}</script>
 </template>

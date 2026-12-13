@@ -1,81 +1,81 @@
 {
   "case": "mail",
-  "epochStarted": 1794705197.856,
-  "recordingOffset": 1.636,
+  "epochStarted": 1797141203.627,
+  "recordingOffset": 1.68,
   "actions": [
     {
       "id": 2,
       "operation": "click",
-      "control_id": "capture-1",
+      "control_id": "capture-5",
       "label": "Compose",
       "center": [
-        110.5,
-        138
+        78.28125,
+        100
       ],
-      "at": 3.953,
-      "endedAt": 4.504
+      "at": 5.415,
+      "endedAt": 5.952
     },
     {
       "id": 6,
       "operation": "type",
-      "control_id": "capture-6",
+      "control_id": "capture-13",
       "text": "prof.lee@sfu.ca",
       "label": "To recipients",
       "center": [
-        743.5,
-        272
+        958.171875,
+        314
       ],
-      "at": 14.606,
-      "endedAt": 14.897
+      "at": 16.288,
+      "endedAt": 16.59
     },
     {
       "id": 7,
       "operation": "type",
-      "control_id": "capture-7",
+      "control_id": "capture-14",
       "text": "Missing from lecture today",
       "label": "Subject",
       "center": [
-        743.5,
-        337
+        946,
+        355
       ],
-      "at": 14.922,
-      "endedAt": 15.443
+      "at": 16.621,
+      "endedAt": 17.123
     },
     {
       "id": 8,
       "operation": "type",
-      "control_id": "capture-8",
-      "text": "Hello, I am sick and will miss today's lecture. Thank you.",
+      "control_id": "capture-15",
+      "text": "Hello Prof. Lee,\n\nI am sick and will be unable to attend today's lecture.\n\nThank you,",
       "label": "Message Body",
       "center": [
-        701,
-        487.5
+        946,
+        556
       ],
-      "at": 15.474,
-      "endedAt": 16.645
+      "at": 17.151,
+      "endedAt": 18.774
     },
     {
       "id": 12,
       "operation": "click",
-      "control_id": "capture-9",
+      "control_id": "capture-16",
       "label": "Send",
       "center": [
-        340.5625,
-        646
+        733.3515625,
+        768
       ],
-      "at": 21.288,
-      "endedAt": 21.808
+      "at": 23.743,
+      "endedAt": 24.264
     }
   ],
   "title": "Message sent to prof.lee@sfu.ca | Mail",
   "sent": {
     "to": "prof.lee@sfu.ca",
     "subject": "Missing from lecture today",
-    "body": "Hello, I am sick and will miss today's lecture. Thank you."
+    "body": "Hello Prof. Lee,\n\nI am sick and will be unable to attend today's lecture.\n\nThank you,"
   },
   "downloads": [],
   "outcome": {
     "ok": true,
-    "message": "Done in 3 steps · 22.1 s · Jev 129 ms per decision"
+    "message": "Done in 3 steps · 23.3 s · Jev 160 ms per decision"
   }
 }

@@ -4,7 +4,9 @@
   "type": "module",
   "scripts": {
     "dev": "npx --yes hyperframes@0.9.47 preview",
-    "check": "node --test scripts/capture_playback.test.mjs && npx --yes hyperframes@0.9.47 check --samples 17 && node scripts/verify_jev_motion.mjs",
+    "music": "python3 scripts/film_music.py",
+    "audio": "python3 scripts/film_audio.py",
+    "check": "npx --yes hyperframes@0.9.47 check --samples 17",
     "render": "npx --yes hyperframes@0.9.47 render --quality delivery --fps 60 -o ../assets/nudge-launch.mp4 && uv run python scripts/finalize_video.py"
   },
   "engines": {

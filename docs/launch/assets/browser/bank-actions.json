@@ -1,19 +1,19 @@
 {
   "case": "bank",
-  "epochStarted": 1794729338.412,
-  "recordingOffset": 2.007,
+  "epochStarted": 1797141150.917,
+  "recordingOffset": 1.785,
   "actions": [
     {
       "id": 2,
       "operation": "click",
-      "control_id": "capture-4",
+      "control_id": "capture-3",
       "label": "Statements",
       "center": [
-        107.5,
-        258
+        501.0625,
+        63
       ],
-      "at": 7.273,
-      "endedAt": 7.813
+      "at": 24.054,
+      "endedAt": 24.604
     },
     {
       "id": 6,
@@ -21,11 +21,11 @@
       "control_id": "capture-10",
       "label": "View October statement",
       "center": [
-        1145.296875,
-        398.890625
+        1153.859375,
+        323.984375
       ],
-      "at": 10.971,
-      "endedAt": 11.495
+      "at": 27.846,
+      "endedAt": 28.367
     },
     {
       "id": 10,
@@ -33,14 +33,14 @@
       "control_id": "capture-9",
       "label": "Download PDF",
       "center": [
-        1046.3984375,
-        536.890625
+        1050,
+        414.6015625
       ],
-      "at": 14.433,
-      "endedAt": 14.941
+      "at": 31.457,
+      "endedAt": 31.993
     }
   ],
-  "title": "October statement downloaded | Northline",
+  "title": "October statement downloaded | Northline Bank",
   "sent": null,
   "downloads": [
     {
@@ -51,6 +51,6 @@
   ],
   "outcome": {
     "ok": true,
-    "message": "Done in 3 steps · 11.9 s · Jev 129 ms per decision"
+    "message": "Done in 3 steps · 12.4 s · Jev 153 ms per decision"
   }
 }
