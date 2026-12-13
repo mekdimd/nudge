@@ -1,7 +1,8 @@
 # Train the "hey nudge" wake word (local, WSL/Linux)
 
-The training code only runs on Linux, so run it in WSL (Ubuntu) with the NVIDIA driver installed on Windows.
-Untested end to end. Needs roughly 40 GB of free disk and a few hours.
+Nudge ships models/hey_nudge.onnx as its default wake word, so you only need this to retrain it or train another phrase.
+
+The training code only runs on Linux, so run it in WSL (Ubuntu) with the NVIDIA driver installed on Windows. It needs roughly 40 GB of free disk and a few hours.
 
 ## Commands (run inside WSL)
 
@@ -15,7 +16,7 @@ source ~/.local/bin/env          # or open a new terminal
 nvidia-smi
 
 # REPO = this project's folder as WSL sees it, e.g. /mnt/c/Users/<you>/.../nudge (set it once)
-REPO=/mnt/c/Users/salmanayazz/Documents/repos/hackathons/stormhacks-2026/nudge
+REPO=/mnt/c/Users/<you>/path/to/nudge
 
 # work from a Linux folder, not /mnt/c (much faster)
 mkdir -p ~/nudge-train && cd ~/nudge-train
@@ -33,18 +34,19 @@ Open the `http://localhost:8888/lab?token=...` link it prints in your Windows br
 
 ## Copy the model back to Windows (inside WSL, when training finishes)
 
+Replacing models/hey_nudge.onnx changes the default wake word, with no `.env` change:
+
 ```bash
-mkdir -p "$REPO/models"
 cp ~/nudge-train/my_custom_model/hey_nudge.onnx "$REPO/models/"
 ```
 
-Then in the project's `.env` (the path is relative to the project folder):
+To keep the bundled model, copy yours under another name and point `.env` at it. The path is relative to the project folder:
 
 ```
-WAKE_WORD=models/hey_nudge.onnx
+WAKE_WORD=models/my_wake_word.onnx
 ```
 
-and restart Nudge. Tune `WAKE_THRESHOLD` (0.3 to 0.7) if it misses you or fires on other speech.
+Then restart Nudge. Tune `WAKE_THRESHOLD` (0.3 to 0.7) if it misses you or fires on other speech.
 
 ## What the notebook does differently from the stock one
 
